@@ -18,3 +18,8 @@ test('o currículo abre em outra aba, sem tirar a pessoa do portfólio', () => {
   assert.match(link, /target="_blank"/);
   assert.match(link, /rel="noopener"/);
 });
+
+test('o nome da página é só o nome', () => {
+  assert.match(html, /<title>Pedro Gonçalves<\/title>/);
+  assert.match(html, /<meta property="og:title" content="Pedro Gonçalves">/);
+});

@@ -23,7 +23,7 @@ export function montarMeta(projeto, { origem, base, lang = 'pt' }) {
     titulo: `${projeto[`titulo_${l}`]} · Pedro Gonçalves`,
     descricao: curto(projeto[`resumo_${l}`]),
     imagem: capa ? urlDoArquivo(base, capa.caminho) : `${origem}/assets/previa-padrao.png`,
-    imagemAlt: capa ? capa[`alt_${l}`] : 'Pedro Gonçalves · Backend & AI',
+    imagemAlt: capa ? capa[`alt_${l}`] : 'Pedro Gonçalves',
     url: `${origem}/projetos/${projeto.slug}${l === 'en' ? '?lang=en' : ''}`,
     locale: l === 'en' ? 'en_US' : 'pt_BR',
   };
