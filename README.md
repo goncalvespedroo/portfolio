@@ -1,22 +1,24 @@
 # Portfólio · Pedro Gonçalves
 
 Site pessoal em HTML, CSS e JavaScript puros, **sem build**. Bilíngue (PT/EN), com projetos
-guardados no Supabase, painel em `/admin` e publicação no Cloudflare Pages.
+guardados no Supabase, painel em `/admin` e publicação no Cloudflare (Worker com arquivos estáticos).
 
 ## Estrutura
 
 ```
-index.html, style.css      site (as 5 cores ficam no topo do style.css)
-script.js                  troca de idioma (dicionário PT/EN)
-admin.html, admin.css      painel
-404.html                   página de endereço inexistente
-js/config.js               URL e chave PÚBLICA do Supabase, fotos do topo
-js/                        projetos, rotas, painel, mídia, brincadeiras
-functions/projetos/        função do Cloudflare para a prévia de link
+public/                    TUDO o que vai para a internet, e nada mais
+  index.html, style.css    site (as 5 cores ficam no topo do style.css)
+  script.js                troca de idioma (dicionário PT/EN)
+  admin.html, admin.css    painel
+  404.html                 página de endereço inexistente
+  js/config.js             URL e chave PÚBLICA do Supabase, fotos do topo
+  js/                      projetos, rotas, painel, mídia, brincadeiras
+  _headers, _redirects     cabeçalhos de segurança e redirecionamentos
+src/worker.js              código no Cloudflare: prévia de link de cada projeto
+wrangler.jsonc             configuração do Worker `portfolio`
 supabase/                  SQL: tabelas, permissões e projetos iniciais
 scripts/                   conferir a segurança e manter o Supabase acordado
 tests/                     testes e um Supabase de mentira para usar localmente
-_headers, _redirects       cabeçalhos de segurança e redirecionamentos
 ```
 
 ## Passo a passo para colocar no ar
@@ -60,29 +62,26 @@ Cada um deve terminar com **Success**. Rodar de novo não duplica nada.
 
 Esse e-mail **não** vai para o código: você o digita na tela de login.
 
-### 4. Ligar o Cloudflare Pages
+### 4. Conferir o Cloudflare
 
-1. Entre em <https://dash.cloudflare.com> e crie a conta.
-2. **Workers & Pages** → **Create application** → **Pages** → **Connect to Git**
-   (ou *Import an existing Git repository*).
-3. Autorize o GitHub só para o repositório `portfolio`.
-4. Configure:
+O Worker `portfolio` já existe e está ligado ao GitHub. Não crie um projeto Pages.
+Em **Workers & Pages** → **portfolio** → **Settings** → **Build**, confira:
 
-   | Campo | Valor |
-   |---|---|
-   | Production branch | `main` |
-   | Framework preset | `None` |
-   | Build command | `exit 0` |
-   | Build output directory | `/` |
+| Campo | Valor |
+|---|---|
+| Build command | vazio |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | `/` |
+| Production branch (em **Branch control**) | `main` |
 
-   O `exit 0` não compila nada: é o que a Cloudflare recomenda para as funções funcionarem sem build.
-5. **Save and Deploy**.
+O deploy command não pode ter `--assets`: isso ignoraria o `wrangler.jsonc` e poderia publicar
+o repositório inteiro. O nome `portfolio` do `wrangler.jsonc` precisa ser igual ao do Worker.
 
 ### 5. Colocar a URL e a chave pública no código
 
 1. No Supabase, botão **Connect** (ou **Settings** → **API Keys**): copie a **Project URL**
    e a chave **publishable** (começa com `sb_publishable_`).
-2. Na branch do pull request, edite `js/config.js` (pode ser pelo próprio GitHub, no lápis):
+2. Na branch do pull request, edite `public/js/config.js` (pode ser pelo próprio GitHub, no lápis):
 
    ```js
    SUPABASE_URL: 'https://SEU-PROJETO.supabase.co',
@@ -96,7 +95,7 @@ Esse e-mail **não** vai para o código: você o digita na tela de login.
 
 ### 6. Conferir antes do merge
 
-1. Segurança no seu Supabase (precisa de Node 22 ou mais novo). Se editou o `js/config.js`
+1. Segurança no seu Supabase (precisa de Node 22 ou mais novo). Se editou o `public/js/config.js`
    pelo GitHub, rode `git pull` antes:
 
    ```bash
@@ -104,8 +103,9 @@ Esse e-mail **não** vai para o código: você o digita na tela de login.
    ```
 
    Todas as linhas devem dizer `OK`.
-2. O Cloudflare cria uma **prévia** da branch (algo como
-   `https://feat-redesign-admin.SEU-PROJETO.pages.dev`; veja em **Deployments**).
+2. O Cloudflare cria uma **prévia** da branch a cada commit (algo como
+   `https://feat-redesign-admin-portfolio.SEU-SUBDOMINIO.workers.dev`; veja o endereço em
+   **portfolio** → **Previews**). A prévia é pública e usa o mesmo banco do site.
    Nela:
    - os projetos aparecem e o detalhe abre;
    - em `/admin`, entre, crie um projeto de teste, envie uma foto e um vídeo curto, publique e exclua;
@@ -115,9 +115,9 @@ Esse e-mail **não** vai para o código: você o digita na tela de login.
 
 | Arquivo | Onde | Depois |
 |---|---|---|
-| Você recortado, fundo transparente, 1200 px de altura ou mais | `assets/pedro-recorte.png` | `FOTO_RECORTE: '/assets/pedro-recorte.png'` em `js/config.js` |
-| Foto grande para o fundo do topo, 1600 px de largura ou mais, de preferência abaixo de 300 KB | `assets/fundo-topo.jpg` | `FOTO_FUNDO: '/assets/fundo-topo.jpg'` |
-| Currículo | `curriculo.pdf`, na raiz | nada: o link já aponta para ele |
+| Você recortado, fundo transparente, 1200 px de altura ou mais | `public/assets/pedro-recorte.png` | `FOTO_RECORTE: '/assets/pedro-recorte.png'` em `public/js/config.js` |
+| Foto grande para o fundo do topo, 1600 px de largura ou mais, de preferência abaixo de 300 KB | `public/assets/fundo-topo.jpg` | `FOTO_FUNDO: '/assets/fundo-topo.jpg'` |
+| Currículo | `public/curriculo.pdf` | nada: o link já aponta para ele |
 | Fotos e vídeos dos projetos | pelo `/admin` | escolha a capa e escreva o texto alternativo |
 | Datas do Sokra e do Vigília | pelo `/admin` | campo **Início**; **Fim** vazio = em andamento |
 
@@ -129,7 +129,8 @@ Depois do merge:
 
 1. GitHub → aba **Actions** → **Manter o Supabase acordado** → **Run workflow**. Deve ficar verde.
 2. Desligue o deploy antigo, se houver (GitHub: **Settings** → **Pages**; Vercel: apague o projeto).
-3. Teste a prévia de link: mande `https://SEU-SITE/projetos/sokra` para você mesmo no WhatsApp.
+3. Abra `https://SEU-SITE/supabase/01_schema.sql`: deve aparecer a página 404 (só `public/` é publicado).
+4. Teste a prévia de link: mande `https://SEU-SITE/projetos/sokra` para você mesmo no WhatsApp.
    No LinkedIn, o [Post Inspector](https://www.linkedin.com/post-inspector/) atualiza a prévia guardada.
 
 ## Usar o painel (`/admin`)
@@ -145,8 +146,8 @@ Depois do merge:
 
 ## Editar os textos fixos
 
-Todo texto traduzível tem `data-i18n="chave"` no HTML e a mesma chave em `script.js`,
-nos objetos `pt` e `en` (o painel usa `js/textos-admin.js`). Mude os três lugares:
+Todo texto traduzível tem `data-i18n="chave"` no HTML e a mesma chave em `public/script.js`,
+nos objetos `pt` e `en` (o painel usa `public/js/textos-admin.js`). Mude os três lugares:
 os testes avisam se faltar um.
 
 ## Rodar e testar no seu computador
@@ -161,8 +162,12 @@ npm run servidor  # site completo em http://localhost:8788, sem Supabase
 O servidor de mentira roda o mesmo SQL num Postgres em memória.
 Login de teste: `admin@teste.local` / `senha-de-teste-123` (só existe nele).
 
-Para testar também a função da prévia de link, use `npx wrangler pages dev` numa cópia
-sem a pasta `tests/node_modules`.
+Para testar também o Worker (prévia de link), na raiz do repositório e com o servidor de mentira ligado:
+
+```bash
+npm ci
+npm run dev -- --var SUPABASE_URL:http://localhost:8788 --var SUPABASE_CHAVE_PUBLICA:chave-publica-de-teste
+```
 
 ## Manutenção
 
@@ -171,7 +176,7 @@ sem a pasta `tests/node_modules`.
   público após 60 dias sem atividade: se receber o aviso, reative na aba **Actions**.
 - **Cota**: cerca de 1 GB de arquivos e 5 GB de tráfego por mês. Vídeo é o que mais gasta.
 - **Atualizar o supabase-js**: troque a versão **e** o `integrity` nas duas páginas
-  (`index.html` e `admin.html`). Gerar o hash:
+  (`public/index.html` e `public/admin.html`). Gerar o hash:
 
   ```bash
   curl -sL URL_DO_ARQUIVO | openssl dgst -sha384 -binary | openssl base64 -A
