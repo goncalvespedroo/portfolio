@@ -236,16 +236,14 @@ h1 { font-size: clamp(3.2rem, 1.4rem + 9vw, 6rem); line-height: 0.92; }
 .direitos { margin: 1.5rem 0 0; font-size: 0.9rem; font-weight: 700; }
 
 /* ---------- Easter eggs ---------- */
-.pixel { display: block; width: 7.5rem; height: auto; shape-rendering: crispEdges; }
-.pixel .k { fill: var(--preto); }  .pixel .y { fill: var(--amarelo); }  .pixel .c { fill: var(--creme); }
-.pixel .t { fill: var(--terracota); }  .pixel .g { fill: var(--petroleo); }
 .gatilho { display: inline-grid; place-items: center; padding: 0.4rem; background: none; border: 0; border-radius: var(--papel); }
 /* atalho escondido do terminal (para quem está no celular) */
 .segredo { padding: 0.5rem; margin: -0.5rem; background: none; border: 0; color: inherit; font: inherit; cursor: default; }
 .fogueira { display: grid; justify-items: center; }
-.fogueira .pixel { width: 4.5rem; }
-.fogueira.acesa .pixel { animation: chama 0.5s steps(2) 6; }
-@keyframes chama { 50% { transform: scaleY(1.08) translateY(-2px); } }
+/* 189px = 3 vezes o desenho original (63px): cada quadradinho continua nítido */
+.fogueira img { width: 189px; height: auto; image-rendering: pixelated; transform-origin: bottom; }
+.fogueira.acesa img { animation: chama 0.5s steps(2) 6; }
+@keyframes chama { 50% { transform: scaleY(1.06); } }
 .mordida img { animation: morde 0.45s steps(3) 2; }
 @keyframes morde { 50% { transform: scale(1.35) translateY(6px); } }
 .tremendo { animation: treme 0.5s linear; }

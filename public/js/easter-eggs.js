@@ -2,7 +2,6 @@
 // Nada na tela anuncia que eles existem: só aparece texto depois que a pessoa mexe.
 import { t, idiomaAtual } from '../script.js';
 import { el, icone, semMovimento } from './dom.js';
-import { desenho, FOGUEIRA } from './pixel.js';
 import * as jogo from './jogo.js';
 
 const ITENS = {
@@ -198,10 +197,15 @@ function montarEspada() {
 // ---------- 8. Fogueira ----------
 function montarFogueira() {
   const raiz = document.getElementById('fogueira');
-  const botao = el('button', { type: 'button', class: 'gatilho' }, desenho(FOGUEIRA.apagada));
+  const acesa = '/assets/fogueira-acesa.png';
+  const imagem = el('img', { src: '/assets/fogueira-apagada.png', alt: '', width: '63', height: '72', loading: 'lazy' });
+  const botao = el('button', { type: 'button', class: 'gatilho' }, imagem);
   raiz.append(botao);
+  const adiantar = () => { new Image().src = acesa; };
+  botao.addEventListener('pointerenter', adiantar, { once: true });
+  botao.addEventListener('focus', adiantar, { once: true });
   botao.addEventListener('click', () => {
-    botao.replaceChildren(desenho(FOGUEIRA.acesa));
+    imagem.src = acesa;
     raiz.classList.add('acesa');
     avisar(t('fogueira.salvo'));
     setTimeout(() => raiz.classList.remove('acesa'), 3100);
