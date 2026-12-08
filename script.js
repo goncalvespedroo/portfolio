@@ -1,11 +1,15 @@
 // Troca de idioma PT/EN. Os textos em português ficam no HTML;
 // o dicionário guarda as duas versões para ir e voltar sem recarregar.
-const textos = {
+export const textos = {
   pt: {
     skip: 'Pular para o conteúdo',
-    'nav.projetos': 'Projetos', 'nav.experiencia': 'Experiência', 'nav.contato': 'Contato',
+    'menu.abrir': 'Menu',
+    'nav.secoes': 'Seções',
+    'nav.sobre': 'Sobre', 'nav.projetos': 'Projetos', 'nav.experiencia': 'Experiência',
+    'nav.ferramentas': 'Ferramentas', 'nav.contato': 'Contato',
     'foto.alt': 'Foto de Pedro Gonçalves',
-    'hero.titulo': 'Backend &amp; AI engineer em formação',
+    'hero.palavra': 'BACKEND',
+    'hero.titulo': 'Backend & AI engineer em formação',
     'hero.lead': 'Construo APIs, integrações com modelos de linguagem e automações que tiram trabalho repetitivo das pessoas. Estudo Ciência da Computação na UEPB, em Patos (PB).',
     'hero.cta1': 'Ver projetos', 'hero.cta2': 'Falar comigo',
     'sobre.t': 'Sobre',
@@ -15,20 +19,22 @@ const textos = {
     'fatos.curso': 'Formação', 'fatos.cursoV': 'Ciência da Computação na UEPB, com conclusão prevista para jun/2028',
     'fatos.base': 'Onde estou',
     'fatos.idiomas': 'Idiomas', 'fatos.idiomasV': 'Português (nativo), inglês (avançado), italiano (fluente)',
+
     'proj.t': 'Projetos',
-    'rot.problema': 'O problema', 'rot.construi': 'O que construí até aqui', 'rot.construi2': 'O que construí',
-    'rot.decisoes': 'Decisões técnicas', 'rot.repo': 'Ver repositório',
-    'sokra.status': 'MVP em desenvolvimento, projeto do TCC',
-    'sokra.resumo': 'Tutor de estudos baseado no método socrático. Em vez de entregar a resposta pronta, conduz o estudante por perguntas para que ele desenvolva o próprio raciocínio.',
-    'sokra.problema': 'Ferramentas de IA costumam transformar o estudo em algo passivo: o aluno pergunta e recebe a resposta. Isso atrapalha justamente quem está aprendendo a programar.',
-    'sokra.construi': '<li>Landing page e lista de espera.</li><li>API em FastAPI com uma camada de provedores de LLM definida por contrato (<code>Protocol</code>): streaming, avaliação e embeddings.</li><li>Adaptador para o OpenRouter com streaming SSE, avaliação com saída estruturada em JSON Schema e embeddings.</li><li>Pipeline de CI no GitHub Actions com Ruff, Pyright e Pytest.</li>',
-    'sokra.decisoes': '<li>Erros separados em transitórios (408, 429, 5xx recuperáveis, falhas de rede) e permanentes; só os transitórios são repetidos, com backoff limitado e respeito ao <code>Retry-After</code>.</li><li>Nenhuma nova tentativa depois que o primeiro trecho do stream chega ao usuário, para não duplicar resposta.</li><li>Mensagens de erro públicas nunca repetem corpo da resposta, prompt ou credenciais do provedor.</li><li>Testes com <code>MockTransport</code> do HTTPX e uma trava que bloqueia rede e DNS: a suíte roda sem chave, sem internet e sem custo.</li>',
-    'vig.status': 'Em desenvolvimento, uso pessoal',
-    'vig.resumo': 'Gerenciador de tarefas pessoal instalável (PWA), com identidade de “organização secreta”. Reúne faculdade, a equipe que lidero e a vida pessoal num só lugar, com lembretes no computador e no celular.',
-    'vig.construi': '<li>Kanban e checklist, tela Hoje, calendário e reuniões com pauta e ata.</li><li>Captura rápida com marcações no próprio texto: <code>#área</code>, <code>@amanhã 14h</code>, <code>!!</code> para prioridade, <code>/prova</code>, <code>+pessoa</code>.</li><li>Equipe com mensagem de cobrança pronta para enviar pelo WhatsApp.</li>',
-    'vig.decisoes': '<li>Supabase com Row Level Security por usuário em todas as tabelas e sincronização em tempo real entre dispositivos.</li><li>Edge Function em Deno, disparada pelo <code>pg_cron</code> a cada 5 minutos, envia Web Push com deduplicação dos lembretes.</li><li>Service worker com Workbox: o app abre offline e guarda uma cópia local dos dados.</li>',
+    'proj.carregando': 'Abrindo o caderno de projetos…',
+    'proj.erro': 'Não consegui buscar os projetos agora. Eles continuam no meu GitHub.',
+    'proj.erroLink': 'Ver meu GitHub',
+    'proj.tentar': 'Tentar de novo',
+    'proj.vazio': 'Nenhum projeto publicado ainda.',
+    'proj.detalhes': 'Ver detalhes', 'proj.destaque': 'Destaque', 'proj.status': 'Situação',
+    'proj.periodo': 'Período', 'proj.voltar': 'Voltar aos projetos',
+    'proj.naoAchado': 'Esse projeto não existe ou ainda não foi publicado.',
+    'proj.galeria': 'Galeria', 'proj.video': 'Vídeo do projeto',
+    'rot.problema': 'O problema', 'rot.construi': 'O que construí', 'rot.tecnologias': 'Tecnologias',
+    'rot.decisoes': 'Decisões técnicas', 'rot.repo': 'Ver repositório', 'rot.demo': 'Ver demonstração',
+
     'exp.t': 'Experiência',
-    'exp.siq.q': 'mai/2026 até hoje', 'exp.siq.p': 'Estagiário de Suporte Técnico &amp; Desenvolvimento',
+    'exp.siq.q': 'mai/2026 até hoje', 'exp.siq.p': 'Estagiário de Suporte Técnico & Desenvolvimento',
     'exp.pro.p': 'Estágio em desenvolvimento: automações com n8n e integrações entre sistemas',
     'exp.bew.p': 'QA freelance',
     'exp.knex.p': 'PMO, gestão de projetos',
@@ -38,12 +44,69 @@ const textos = {
     'ct.t': 'Vamos conversar',
     'ct.p': 'Estou aberto a estágios e projetos em backend, LLMs e automação.',
     'ct.cv': 'Baixar currículo (PDF)',
+
+    'd20.rotulo': 'Rolar o dado de 20 lados',
+    'd20.normal': 'Você tirou {n}.',
+    'd20.critico': '20! Acerto crítico!',
+    'd20.falha': '1. Falha crítica. O dado pediu pra não contar pra ninguém.',
+    'estrelas.titulo': 'Céu em binário',
+    'estrelas.dica': 'o que se ganha ao vencer um monstro? (2 letras, 1 estrela = 1 bit)',
+    'estrelas.grupo': 'Estrelas da letra {n}',
+    'estrelas.bit': 'Bit de valor {v}',
+    'estrelas.leitura': 'Lendo: {p}',
+    'estrelas.venceu': 'XP! Você subiu de nível.',
+    'bau.titulo': 'Um baú suspeito',
+    'bau.rotulo': 'Abrir o baú',
+    'bau.item': 'Item lendário: {item}!',
+    'bau.mimico': 'Era um mímico!',
+    'bau.fechado': 'Fechado. Por enquanto.',
+    'espada.titulo': 'Uma espada na pedra',
+    'espada.rotulo': 'Puxar a espada da pedra',
+    'espada.parada': 'Cravada até a metade.',
+    'espada.presa': 'Nem se mexeu direito… (puxão {n})',
+    'espada.solta': 'Saiu! Você é a pessoa escolhida… para revisar o próximo PR.',
+    'fogueira.rotulo': 'Descansar na fogueira',
+    'fogueira.salvo': 'Jogo salvo. Segredos: {x}/{total}. Descanse um pouco.',
+    'segredos.contador': 'segredos encontrados: {x}/{total}',
+    'segredos.novo': 'Segredo encontrado! {x}/{total}',
+    'segredos.todos': 'Todos os segredos! Platina de verdade.',
+    'term.abrir': 'Abrir o terminal',
+    'term.titulo': 'terminal',
+    'term.fechar': 'Fechar',
+    'term.comando': 'Comando',
+    'term.oi': 'Terminal da masmorra. Digite "help".',
+    'term.help': 'help · ls · cat curriculo · roll d20 · whoami · segredos · resposta <n> · clear · exit',
+    'term.naoAchado': 'comando não encontrado: {c}',
+    'term.semProjetos': '(não consegui listar os projetos agora)',
+    'term.roll': 'o dado do topo mostrou {n}',
+    'term.whoami': 'visitante (sem sudo de verdade, boa tentativa)',
+    'term.segredos': '{x}/{total} encontrados: {lista}',
+    'term.certo': 'Resposta certa. O monstro caiu no sétimo golpe.',
+    'term.errado': 'O monstro riu. Tente outro número.',
+    'term.cv.pdf': 'PDF completo: /curriculo.pdf',
+    'console.desafio': 'Um monstro tem 0x2A de vida. Cada golpe seu tira 0b110. Quantos golpes para derrubar? Abra o terminal (digite sudo na página) e mande: resposta <número>',
+
+    '404.titulo': 'Você se perdeu na masmorra',
+    '404.texto': 'Essa página não existe (ou virou outro corredor).',
+    '404.teste': 'Teste de sorte, DT 11',
+    '404.rolar': 'Rolar o d20',
+    '404.denovo': 'Rolar de novo',
+    '404.passou': '{n}! Passou. Achando a saída…',
+    '404.voltar': 'Voltar para a página inicial',
+    '404.falha1': '{n}. Você bateu na mesma parede de antes.',
+    '404.falha2': '{n}. O mapa estava de cabeça para baixo.',
+    '404.falha3': '{n}. Um goblin anotou seu erro para rir depois.',
+    '404.falha4': '{n}. Seu senso de direção pediu demissão.',
   },
   en: {
     skip: 'Skip to content',
-    'nav.projetos': 'Projects', 'nav.experiencia': 'Experience', 'nav.contato': 'Contact',
+    'menu.abrir': 'Menu',
+    'nav.secoes': 'Sections',
+    'nav.sobre': 'About', 'nav.projetos': 'Projects', 'nav.experiencia': 'Experience',
+    'nav.ferramentas': 'Tools', 'nav.contato': 'Contact',
     'foto.alt': 'Photo of Pedro Gonçalves',
-    'hero.titulo': 'Backend &amp; AI engineer in the making',
+    'hero.palavra': 'BACKEND',
+    'hero.titulo': 'Backend & AI engineer in the making',
     'hero.lead': 'I build APIs, integrations with language models and automations that take repetitive work off people’s plates. I study Computer Science at UEPB, in Patos, Brazil.',
     'hero.cta1': 'See projects', 'hero.cta2': 'Get in touch',
     'sobre.t': 'About',
@@ -53,20 +116,22 @@ const textos = {
     'fatos.curso': 'Education', 'fatos.cursoV': 'Computer Science at UEPB, expected to graduate in June 2028',
     'fatos.base': 'Based in',
     'fatos.idiomas': 'Languages', 'fatos.idiomasV': 'Portuguese (native), English (advanced), Italian (fluent)',
+
     'proj.t': 'Projects',
-    'rot.problema': 'The problem', 'rot.construi': 'What I’ve built so far', 'rot.construi2': 'What I built',
-    'rot.decisoes': 'Technical decisions', 'rot.repo': 'View repository',
-    'sokra.status': 'MVP in progress, thesis project',
-    'sokra.resumo': 'A study tutor based on the Socratic method. Instead of handing over the answer, it guides students through questions so they build their own reasoning.',
-    'sokra.problema': 'AI tools tend to make studying passive: the student asks and gets the answer. That hurts exactly the people who are learning to program.',
-    'sokra.construi': '<li>Landing page and waitlist.</li><li>FastAPI service with an LLM provider layer defined by contract (<code>Protocol</code>): streaming, evaluation and embeddings.</li><li>OpenRouter adapter with SSE streaming, evaluation through JSON Schema structured output, and embeddings.</li><li>CI pipeline on GitHub Actions running Ruff, Pyright and Pytest.</li>',
-    'sokra.decisoes': '<li>Errors split into transient (408, 429, recoverable 5xx, network failures) and permanent; only transient ones are retried, with bounded backoff that honors <code>Retry-After</code>.</li><li>No retry once the first stream chunk has reached the user, so answers are never duplicated.</li><li>Public error messages never echo the provider’s response body, prompts or credentials.</li><li>Tests use HTTPX <code>MockTransport</code> and a guard that blocks network and DNS: the suite runs with no key, no internet and no cost.</li>',
-    'vig.status': 'In progress, personal use',
-    'vig.resumo': 'An installable personal task manager (PWA) styled as a “secret organization”. It brings college, the team I lead and personal life into one place, with reminders on desktop and phone.',
-    'vig.construi': '<li>Kanban and checklist views, a Today screen, calendar, and meetings with agenda and minutes.</li><li>Quick capture with inline markers: <code>#area</code>, <code>@tomorrow 2pm</code>, <code>!!</code> for priority, <code>/exam</code>, <code>+person</code>.</li><li>Team view with a ready-to-send WhatsApp follow-up message.</li>',
-    'vig.decisoes': '<li>Supabase with per-user Row Level Security on every table and real-time sync across devices.</li><li>A Deno Edge Function, triggered by <code>pg_cron</code> every 5 minutes, sends Web Push with reminder deduplication.</li><li>Workbox service worker: the app opens offline and keeps a local copy of the data.</li>',
+    'proj.carregando': 'Opening the project notebook…',
+    'proj.erro': 'I couldn’t fetch the projects right now. They’re still on my GitHub.',
+    'proj.erroLink': 'See my GitHub',
+    'proj.tentar': 'Try again',
+    'proj.vazio': 'No published projects yet.',
+    'proj.detalhes': 'See details', 'proj.destaque': 'Featured', 'proj.status': 'Status',
+    'proj.periodo': 'Period', 'proj.voltar': 'Back to projects',
+    'proj.naoAchado': 'This project doesn’t exist or isn’t published yet.',
+    'proj.galeria': 'Gallery', 'proj.video': 'Project video',
+    'rot.problema': 'The problem', 'rot.construi': 'What I built', 'rot.tecnologias': 'Technologies',
+    'rot.decisoes': 'Technical decisions', 'rot.repo': 'View repository', 'rot.demo': 'View demo',
+
     'exp.t': 'Experience',
-    'exp.siq.q': 'May 2026 to present', 'exp.siq.p': 'Technical Support &amp; Development Intern',
+    'exp.siq.q': 'May 2026 to present', 'exp.siq.p': 'Technical Support & Development Intern',
     'exp.pro.p': 'Development intern: n8n automations and system integrations',
     'exp.bew.p': 'Freelance QA',
     'exp.knex.p': 'PMO, project management',
@@ -76,33 +141,117 @@ const textos = {
     'ct.t': 'Let’s talk',
     'ct.p': 'I’m open to internships and projects in backend, LLMs and automation.',
     'ct.cv': 'Download résumé (PDF)',
+
+    'd20.rotulo': 'Roll the twenty-sided die',
+    'd20.normal': 'You rolled {n}.',
+    'd20.critico': '20! Critical hit!',
+    'd20.falha': '1. Critical fail. The die asks you not to tell anyone.',
+    'estrelas.titulo': 'Binary sky',
+    'estrelas.dica': 'what do you earn for beating a monster? (2 letters, 1 star = 1 bit)',
+    'estrelas.grupo': 'Stars of letter {n}',
+    'estrelas.bit': 'Bit worth {v}',
+    'estrelas.leitura': 'Reading: {p}',
+    'estrelas.venceu': 'XP! You leveled up.',
+    'bau.titulo': 'A suspicious chest',
+    'bau.rotulo': 'Open the chest',
+    'bau.item': 'Legendary item: {item}!',
+    'bau.mimico': 'It was a mimic!',
+    'bau.fechado': 'Closed. For now.',
+    'espada.titulo': 'A sword in the stone',
+    'espada.rotulo': 'Pull the sword from the stone',
+    'espada.parada': 'Stuck halfway in.',
+    'espada.presa': 'It barely moved… (pull {n})',
+    'espada.solta': 'Out it comes! You are the chosen one… to review the next PR.',
+    'fogueira.rotulo': 'Rest at the campfire',
+    'fogueira.salvo': 'Game saved. Secrets: {x}/{total}. Rest a while.',
+    'segredos.contador': 'secrets found: {x}/{total}',
+    'segredos.novo': 'Secret found! {x}/{total}',
+    'segredos.todos': 'Every secret! A real platinum run.',
+    'term.abrir': 'Open the terminal',
+    'term.titulo': 'terminal',
+    'term.fechar': 'Close',
+    'term.comando': 'Command',
+    'term.oi': 'Dungeon terminal. Type "help".',
+    'term.help': 'help · ls · cat resume · roll d20 · whoami · secrets · answer <n> · clear · exit',
+    'term.naoAchado': 'command not found: {c}',
+    'term.semProjetos': '(couldn’t list the projects right now)',
+    'term.roll': 'the die at the top shows {n}',
+    'term.whoami': 'visitor (no real sudo, nice try)',
+    'term.segredos': '{x}/{total} found: {lista}',
+    'term.certo': 'Correct. The monster fell on the seventh hit.',
+    'term.errado': 'The monster laughed. Try another number.',
+    'term.cv.pdf': 'Full PDF: /curriculo.pdf',
+    'console.desafio': 'A monster has 0x2A HP. Each of your hits deals 0b110. How many hits to take it down? Open the terminal (type sudo on the page) and send: answer <number>',
+
+    '404.titulo': 'You got lost in the dungeon',
+    '404.texto': 'This page doesn’t exist (or turned into another corridor).',
+    '404.teste': 'Luck check, DC 11',
+    '404.rolar': 'Roll the d20',
+    '404.denovo': 'Roll again',
+    '404.passou': '{n}! You pass. Finding the way out…',
+    '404.voltar': 'Back to the home page',
+    '404.falha1': '{n}. You walked into the same wall again.',
+    '404.falha2': '{n}. The map was upside down.',
+    '404.falha3': '{n}. A goblin wrote down your mistake to laugh later.',
+    '404.falha4': '{n}. Your sense of direction just quit.',
   },
 };
 
-function aplicarIdioma(lang) {
-  const dic = textos[lang] || textos.pt;
-  document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const v = dic[el.dataset.i18n];
-    if (v !== undefined) el.innerHTML = v;
-  });
-  document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
-    const v = dic[el.dataset.i18nAlt];
-    if (v !== undefined) el.alt = v;
-  });
-  document.querySelectorAll('.idioma button').forEach((b) => {
-    b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
-  });
-  try { localStorage.setItem('idioma', lang); } catch { /* sem armazenamento: segue sem lembrar */ }
+let atual = 'pt';
+export const idiomaAtual = () => atual;
+
+// Outras páginas (admin) acrescentam as próprias chaves.
+export function registrar(extra) {
+  Object.assign(textos.pt, extra.pt);
+  Object.assign(textos.en, extra.en);
 }
 
-let inicial = 'pt';
-try {
-  inicial = localStorage.getItem('idioma')
-    || (navigator.language && !navigator.language.toLowerCase().startsWith('pt') ? 'en' : 'pt');
-} catch { /* mantém português */ }
-aplicarIdioma(inicial);
+export function t(chave, valores = {}) {
+  let texto = textos[atual][chave] ?? chave;
+  for (const [nome, valor] of Object.entries(valores)) texto = texto.replaceAll(`{${nome}}`, () => String(valor));
+  return texto;
+}
 
-document.querySelectorAll('.idioma button').forEach((b) => {
-  b.addEventListener('click', () => aplicarIdioma(b.dataset.lang));
-});
+// textContent, nunca innerHTML: tradução é sempre texto puro.
+export function traduzir(raiz = document) {
+  const trocar = (atributo, aplicar) => {
+    raiz.querySelectorAll(`[${atributo}]`).forEach((el) => {
+      const valor = textos[atual][el.getAttribute(atributo)];
+      if (valor !== undefined) aplicar(el, valor);
+    });
+  };
+  trocar('data-i18n', (el, v) => { el.textContent = v; });
+  trocar('data-i18n-alt', (el, v) => { el.alt = v; });
+  trocar('data-i18n-aria', (el, v) => { el.setAttribute('aria-label', v); });
+  trocar('data-i18n-placeholder', (el, v) => { el.placeholder = v; });
+}
+
+export function aplicarIdioma(lang) {
+  atual = lang === 'en' ? 'en' : 'pt';
+  document.documentElement.lang = atual === 'en' ? 'en' : 'pt-BR';
+  traduzir();
+  document.querySelectorAll('.idioma button').forEach((b) => {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === atual));
+  });
+  try { localStorage.setItem('idioma', atual); } catch { /* sem armazenamento: segue sem lembrar */ }
+  // Se o link veio com ?lang=, atualiza: recarregar não pode desfazer a escolha.
+  const endereco = new URL(location.href);
+  if (endereco.searchParams.has('lang')) {
+    endereco.searchParams.set('lang', atual);
+    history.replaceState(history.state, '', endereco);
+  }
+  document.dispatchEvent(new CustomEvent('idioma', { detail: atual }));
+}
+
+// Ordem de preferência: ?lang= no link, escolha anterior, idioma do navegador.
+export function iniciarIdioma() {
+  let inicial = new URLSearchParams(location.search).get('lang');
+  if (inicial !== 'pt' && inicial !== 'en') {
+    try { inicial = localStorage.getItem('idioma'); } catch { inicial = null; }
+    inicial ||= navigator.language && !navigator.language.toLowerCase().startsWith('pt') ? 'en' : 'pt';
+  }
+  document.querySelectorAll('.idioma button').forEach((b) => {
+    b.addEventListener('click', () => aplicarIdioma(b.dataset.lang));
+  });
+  aplicarIdioma(inicial);
+}
