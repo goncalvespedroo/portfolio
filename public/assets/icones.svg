@@ -18,10 +18,6 @@
     <path d="M5 13 22 7l20 7 17-6v43l-17 6-20-7-17 6Z"/>
     <path fill="none" d="M22 7v43M42 14v43M12 40c6-10 14-2 18-10s10-4 14-6"/>
   </symbol>
-  <symbol id="pocao" viewBox="0 0 64 64">
-    <path d="M24 6h16v6h-3v11c9 3 15 11 15 19 0 11-9 18-20 18S12 53 12 42c0-8 6-16 15-19V12h-3Z"/>
-    <path fill="none" d="M14 38c8-5 12 5 20 0s12-3 16 0M26 46h1M36 50h1"/>
-  </symbol>
   <symbol id="espada" viewBox="0 0 64 64">
     <path d="M57 5 55 19 28 46l-10-10L45 9Z"/>
     <path d="M13 31l20 20-5 4-19-19ZM16 43l6 6-9 10-8-8Z"/>

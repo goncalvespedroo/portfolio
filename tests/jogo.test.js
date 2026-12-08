@@ -50,7 +50,7 @@ test('desafio do console', () => {
 
 test('desenhos do baú, da espada e da fogueira existem e não há contador de segredos', () => {
   const ler = (arquivo) => readFileSync(new URL(`../public/${arquivo}`, import.meta.url));
-  for (const nome of ['bau-fechado', 'bau-mimico', 'bau-tesouro', 'espada-presa', 'espada-solta', 'fogueira-apagada', 'fogueira-acesa']) {
+  for (const nome of ['bau-fechado', 'bau-mimico', 'bau-tesouro', 'espada-presa', 'espada-solta', 'fogueira-apagada', 'fogueira-acesa', 'balao-conversa']) {
     assert.equal(ler(`assets/${nome}.png`).subarray(1, 4).toString(), 'PNG');
   }
   const tela = ['index.html', 'script.js', 'js/easter-eggs.js'].map((a) => ler(a).toString()).join();

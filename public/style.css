@@ -148,7 +148,8 @@ h1 { font-size: clamp(3.2rem, 1.4rem + 9vw, 6rem); line-height: 0.92; }
 /* ---------- Seções ---------- */
 .secao { padding: clamp(3.5rem, 8vw, 6rem) var(--lado); }
 .miolo { max-width: calc(var(--miolo) - 2 * var(--lado)); margin: 0 auto; }
-.amarelo .icone { fill: var(--creme); }
+/* 64px = o dobro do desenho original (32px): cada quadradinho continua nítido */
+.balao { width: 64px; height: auto; flex: none; image-rendering: pixelated; }
 .titulo { display: flex; align-items: center; gap: 0.75rem; font-size: clamp(2.3rem, 1.5rem + 3.5vw, 3.6rem); margin-bottom: 2rem; }
 
 .sobre__grade { display: grid; gap: 2.75rem; }
