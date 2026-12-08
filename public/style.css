@@ -300,23 +300,29 @@ dialog::backdrop { background: rgb(18 18 18 / 0.75); }
   .espada { position: absolute; top: 1.5rem; bottom: 1.5rem; right: max(var(--lado), calc(50% - 45rem)); width: min(40rem, 38%); height: auto; }
 }
 
-/* ---------- Parallax leve ----------
-   Camadas andam em velocidades um pouco diferentes enquanto a página rola.
+/* ---------- Parallax ----------
+   Camadas andam em velocidades diferentes enquanto a página rola.
    Só existe para quem NÃO pediu menos movimento, e só onde o navegador sabe ligar
    animação à rolagem (@supports); nos outros a página fica parada, como antes. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    /* topo: o fundo e a palavra ficam para trás da foto */
-    .hero__fundo, .hero__palavra { animation: fica-atras linear both; animation-timeline: scroll(root); animation-range: 0px 40rem; }
-    /* títulos das seções chegam um pouco depois do conteúdo */
-    :is(#vista-inicio, #contato) .titulo { animation: flutua linear both; animation-timeline: view(); --de: 1rem; --ate: -0.75rem; }
+    /* topo: o fundo e a palavra ficam para trás da foto.
+       No celular descem menos, para a palavra não chegar atrás do texto. */
+    .hero__fundo, .hero__palavra { animation: fica-atras linear both; animation-timeline: scroll(root); animation-range: 0px 40rem; --desce: 8rem; }
+    /* títulos sobem mais rápido que o conteúdo. Descem só 1rem porque logo abaixo
+       há cartões; para cima há a folga da seção. */
+    :is(#vista-inicio, #contato) .titulo { animation: flutua linear both; animation-timeline: view(); --de: 1rem; --ate: -3.5rem; }
     /* só lado a lado: empilhados no celular, eles encostariam no texto */
     @media (min-width: 820px) {
-      .fatos, .espada { animation: flutua linear both; animation-timeline: view(); --de: 1.5rem; --ate: -1.5rem; }
+      .hero__fundo, .hero__palavra { --desce: 15rem; }
+      .fatos, .espada { animation: flutua linear both; animation-timeline: view(); }
+      .fatos { --de: 4rem; --ate: -4rem; }
+      /* a espada não sobe além da própria seção, para não cobrir os projetos */
+      .espada { --de: 5rem; --ate: -1.5rem; }
     }
   }
 }
-@keyframes fica-atras { to { translate: 0 6rem; } }
+@keyframes fica-atras { to { translate: 0 var(--desce); } }
 @keyframes flutua { from { translate: 0 var(--de); } to { translate: 0 var(--ate); } }
 
 @media (prefers-reduced-motion: reduce) {
