@@ -119,10 +119,10 @@ code {
 .hero { position: relative; overflow: hidden; isolation: isolate; }
 .hero__fundo { position: absolute; inset: 0; z-index: -2; background-position: center; background-size: cover; filter: blur(8px) brightness(0.3); scale: 1.05; }
 .hero__grade { max-width: var(--miolo); margin: 0 auto; padding: 2rem var(--lado) 3.5rem; display: grid; gap: 2rem; }
-.hero__foto { position: relative; display: grid; place-items: center; padding-top: 3.2rem; }
+.hero__foto { --palavra: clamp(4.4rem, 21vw, 10.5rem); position: relative; display: grid; place-items: center; padding-top: 3.2rem; }
 .hero__palavra {
   position: absolute; inset-inline: 0; top: -0.4rem; margin: 0; text-align: center; z-index: -1;
-  font: 800 clamp(4.4rem, 21vw, 10.5rem)/1 var(--texto-fonte); color: var(--amarelo); white-space: nowrap; user-select: none;
+  font: 800 var(--palavra)/1 var(--texto-fonte); color: var(--amarelo); white-space: nowrap; user-select: none;
 }
 .retrato { position: relative; margin: 0; padding: 0.6rem 0.6rem 2.2rem; background: var(--creme); rotate: -3deg; box-shadow: 8px 8px 0 var(--terracota); border-radius: var(--papel); }
 .retrato img { width: 11rem; height: 11rem; object-fit: cover; }
@@ -132,7 +132,14 @@ code {
 }
 .retrato.recorte { padding: 0; background: none; box-shadow: none; rotate: none; align-self: end; }
 .retrato.recorte::before { content: none; }
-.retrato.recorte img { width: auto; height: clamp(16rem, 70vw, 30rem); object-fit: contain; }
+.retrato.recorte img { width: auto; height: auto; max-width: 100%; max-height: clamp(16rem, 70vw, 30rem); }
+/* Com a foto recortada: a cabeça entra um pouco na palavra e um chão em pixel art cobre o corte de baixo. */
+.hero__foto:has(.recorte) { padding-top: calc(var(--palavra) * 0.48); }
+.retrato.recorte { margin-bottom: 1.5rem; }
+.retrato.recorte::after {
+  content: ""; position: absolute; left: -5%; width: 110%; aspect-ratio: 124 / 18; bottom: -1.5rem;
+  background: url("/assets/chao-pixel.svg") center / 100% 100% no-repeat;
+}
 h1 { font-size: clamp(3.2rem, 1.4rem + 9vw, 6rem); line-height: 0.92; }
 .hero__titulo { margin: 1rem 0 0; font: 700 clamp(1.8rem, 1.3rem + 1.8vw, 2.4rem)/1.05 var(--mao); color: var(--amarelo); }
 .hero__lead { max-width: 34rem; margin: 0.9rem 0 0; font-size: 1.15rem; }
@@ -273,8 +280,8 @@ dialog::backdrop { background: rgb(18 18 18 / 0.75); }
   .menu { display: flex; position: static; flex-direction: row; gap: 1.2rem; padding: 0; border: 0; }
   .hero__grade { grid-template-columns: 1.05fr 1fr; align-items: center; padding-block: 4.5rem 6rem; }
   .hero__texto { grid-row: 1; grid-column: 1; }
-  .hero__foto { grid-row: 1; grid-column: 2; padding-top: 5rem; }
-  .hero__palavra { font-size: clamp(5.5rem, 10vw, 8.5rem); top: -0.5rem; }
+  .hero__foto { --palavra: clamp(5.5rem, 10vw, 8.5rem); grid-row: 1; grid-column: 2; padding-top: 5rem; }
+  .hero__palavra { top: -0.5rem; }
   .retrato img { width: 14rem; height: 14rem; }
   .sobre__grade { grid-template-columns: 1.5fr 1fr; gap: 4rem; }
   .exp__grade { grid-template-columns: 1.4fr 1fr; align-items: center; }
