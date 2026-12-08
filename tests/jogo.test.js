@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as j from '../js/jogo.js';
+import * as j from '../public/js/jogo.js';
 
 test('d20 vai de 1 a 20 e marca crítico e falha', () => {
   assert.equal(j.rolarD20(() => 0), 1);

@@ -1,11 +1,11 @@
 // Confere, no SEU Supabase, que quem não fez login não consegue escrever.
-// Uso: node scripts/testar-seguranca.mjs   (usa os valores de js/config.js)
+// Uso: node scripts/testar-seguranca.mjs   (usa os valores de public/js/config.js)
 // Os testes de alterar/apagar miram um slug que não existe: não estragam nada.
-import { CONFIG } from '../js/config.js';
+import { CONFIG } from '../public/js/config.js';
 
 const { SUPABASE_URL: url, SUPABASE_CHAVE_PUBLICA: chave } = CONFIG;
 if (!url || !chave) {
-  console.error('Preencha js/config.js antes.');
+  console.error('Preencha public/js/config.js antes.');
   process.exit(1);
 }
 

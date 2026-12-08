@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { el } from '../js/dom.js';
+import { el } from '../public/js/dom.js';
 
 // Documento mínimo: só o que el() usa.
 globalThis.document = {

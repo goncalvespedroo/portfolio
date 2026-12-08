@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { textos, registrar } from '../script.js';
-import { textosAdmin } from '../js/textos-admin.js';
+import { textos, registrar } from '../public/script.js';
+import { textosAdmin } from '../public/js/textos-admin.js';
 
 registrar(textosAdmin);
-const ler = (arquivo) => readFileSync(new URL(`../${arquivo}`, import.meta.url), 'utf8');
+const ler = (arquivo) => readFileSync(new URL(`../public/${arquivo}`, import.meta.url), 'utf8');
 const PAGINAS = ['index.html', '404.html', 'admin.html'];
 
 test('PT e EN têm exatamente as mesmas chaves, sem valor vazio', () => {
@@ -38,7 +38,7 @@ test('arquivos locais citados nas páginas existem', () => {
   for (const pagina of PAGINAS) {
     for (const m of ler(pagina).matchAll(/(?:src|href)="\/([^"#?]+)/g)) {
       // curriculo.pdf é um arquivo que o Pedro ainda vai enviar.
-      if (m[1] !== 'curriculo.pdf') assert.ok(existsSync(new URL(`../${m[1]}`, import.meta.url)), `${pagina}: /${m[1]}`);
+      if (m[1] !== 'curriculo.pdf') assert.ok(existsSync(new URL(`../public/${m[1]}`, import.meta.url)), `${pagina}: /${m[1]}`);
     }
   }
 });

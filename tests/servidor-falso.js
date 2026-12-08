@@ -13,7 +13,7 @@ import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { criarBanco, como, ADMIN, INTRUSO } from './banco.js';
 
-const RAIZ = fileURLToPath(new URL('..', import.meta.url));
+const RAIZ = fileURLToPath(new URL('../public', import.meta.url));
 const PORTA = Number(process.env.PORTA || 8788);
 const ORIGEM = `http://localhost:${PORTA}`;
 const CHAVE = 'chave-publica-de-teste';

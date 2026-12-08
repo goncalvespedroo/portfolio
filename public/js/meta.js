@@ -1,5 +1,5 @@
 // Monta os dados da prévia de link (WhatsApp, LinkedIn) de um projeto.
-// Usado pela função do Cloudflare Pages.
+// Usado pelo Worker do Cloudflare (src/worker.js).
 import { slugValido } from './formato.js';
 
 export const urlDoArquivo = (base, caminho) =>

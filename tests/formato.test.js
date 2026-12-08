@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import * as f from '../js/formato.js';
-import { expirou, LIMITE_INATIVIDADE } from '../js/sessao.js';
-import { montarMeta, consultaDoProjeto, urlDoArquivo } from '../js/meta.js';
+import * as f from '../public/js/formato.js';
+import { expirou, LIMITE_INATIVIDADE } from '../public/js/sessao.js';
+import { montarMeta, consultaDoProjeto, urlDoArquivo } from '../public/js/meta.js';
 
 test('listas: uma linha por item, sem vazias', () => {
   assert.deepEqual(f.linhas(' a \n\n b\r\n'), ['a', 'b']);

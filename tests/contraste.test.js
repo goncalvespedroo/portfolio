@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../public/style.css', import.meta.url), 'utf8');
 const COR = Object.fromEntries([...css.matchAll(/--(amarelo|preto|creme|terracota|petroleo): (#[0-9A-Fa-f]{6});/g)].map((m) => [m[1], m[2]]));
 
 const VISOES = {
@@ -42,7 +42,7 @@ for (const visao of Object.keys(VISOES)) {
 }
 
 test('o CSS só usa as cores da paleta', () => {
-  const outras = [...(css + readFileSync(new URL('../admin.css', import.meta.url), 'utf8')).matchAll(/#[0-9A-Fa-f]{6}\b/g)]
+  const outras = [...(css + readFileSync(new URL('../public/admin.css', import.meta.url), 'utf8')).matchAll(/#[0-9A-Fa-f]{6}\b/g)]
     .map((m) => m[0].toUpperCase()).filter((c) => !Object.values(COR).map((v) => v.toUpperCase()).includes(c));
   assert.deepEqual(outras, []);
 });
