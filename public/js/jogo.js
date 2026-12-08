@@ -15,8 +15,16 @@ export const letraDe = (bits) => {
   const n = byteDe(bits);
   return n > 32 && n < 127 ? String.fromCharCode(n) : '·';
 };
-export const PALAVRA_SECRETA = 'XP';
 export const palavraDe = (bytes) => bytes.map(letraDe).join('');
+
+// Devolve a resposta formada pelas estrelas ('XP' ou '42'), ou null.
+// 42 vale escrito em texto ('4' e '2') ou como número num grupo, com o outro apagado.
+export function respostaDasEstrelas(bytes) {
+  const palavra = palavraDe(bytes);
+  if (palavra === 'XP' || palavra === '42') return palavra;
+  const [menor, maior] = bytes.map(byteDe).sort((a, b) => a - b);
+  return menor === 0 && maior === 42 ? '42' : null;
+}
 
 export const KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
 

@@ -74,6 +74,7 @@ function montarEstrelas() {
   let vencido = false;
   let mexeu = false;
 
+  const dica = el('p', { class: 'estrelas__dica' });
   const leitura = el('p', { class: 'estrelas__leitura', role: 'status' });
   const grupos = bytes.map((bits, letra) => {
     const botoes = bits.map((_, i) => {
@@ -93,19 +94,20 @@ function montarEstrelas() {
 
   function escrever() {
     if (!mexeu) return;
-    const palavra = jogo.palavraDe(bytes);
-    leitura.textContent = palavra === jogo.PALAVRA_SECRETA ? t('estrelas.venceu') : t('estrelas.leitura', { p: palavra });
+    const resposta = jogo.respostaDasEstrelas(bytes);
+    leitura.textContent = resposta ? t('estrelas.venceu', { p: resposta }) : t('estrelas.leitura', { p: jogo.palavraDe(bytes) });
   }
   function conferir() {
-    const venceu = jogo.palavraDe(bytes) === jogo.PALAVRA_SECRETA;
+    const venceu = jogo.respostaDasEstrelas(bytes) !== null;
     raiz.classList.toggle('venceu', venceu);
     escrever();
     if (venceu && !vencido) faiscas();
     vencido = venceu;
   }
 
-  raiz.append(...grupos.map((g) => g.no), leitura);
+  raiz.append(dica, ...grupos.map((g) => g.no), leitura);
   aoTrocarIdioma(() => {
+    dica.textContent = t('estrelas.dica');
     for (const g of grupos) {
       g.no.setAttribute('aria-label', t('estrelas.grupo', { n: g.letra + 1 }));
       g.botoes.forEach((b, i) => b.setAttribute('aria-label', t('estrelas.bit', { v: 128 >> i })));

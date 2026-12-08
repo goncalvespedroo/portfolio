@@ -21,10 +21,16 @@ test('baú: metade item, metade mímico', () => {
   assert.equal(j.abrirBau(() => 0.5), 'mimico');
 });
 
-test('estrelas: XP em binário', () => {
-  const bits = (s) => [...s].map((c) => c === '1');
-  assert.equal(j.palavraDe([bits('01011000'), bits('01010000')]), j.PALAVRA_SECRETA);
-  assert.equal(j.letraDe(bits('00000000')), '·');
+test('estrelas: aceitam XP e 42', () => {
+  const resposta = (a, b) => j.respostaDasEstrelas([a, b].map((s) => [...s].map((c) => c === '1')));
+  assert.equal(resposta('01011000', '01010000'), 'XP');
+  assert.equal(resposta('00110100', '00110010'), '42'); // os caracteres '4' e '2'
+  assert.equal(resposta('00101010', '00000000'), '42'); // o número 42 em cima
+  assert.equal(resposta('00000000', '00101010'), '42'); // ou embaixo
+  assert.equal(resposta('00101010', '00101010'), null);
+  assert.equal(resposta('00101010', '00000001'), null);
+  assert.equal(resposta('00000000', '00000000'), null);
+  assert.equal(j.letraDe(Array(8).fill(false)), '·');
 });
 
 test('terminal abre com sudo ou Konami', () => {
@@ -42,11 +48,11 @@ test('desafio do console', () => {
   assert.ok(!j.respostaDoDesafio('42'));
 });
 
-test('desenhos do baú, da espada e da fogueira existem e nada na página anuncia os segredos', () => {
+test('desenhos do baú, da espada e da fogueira existem e não há contador de segredos', () => {
   const ler = (arquivo) => readFileSync(new URL(`../public/${arquivo}`, import.meta.url));
   for (const nome of ['bau-fechado', 'bau-mimico', 'bau-tesouro', 'espada-presa', 'espada-solta', 'fogueira-apagada', 'fogueira-acesa']) {
     assert.equal(ler(`assets/${nome}.png`).subarray(1, 4).toString(), 'PNG');
   }
   const tela = ['index.html', 'script.js', 'js/easter-eggs.js'].map((a) => ler(a).toString()).join();
-  assert.doesNotMatch(tela, /segredos\.|contador-segredos|estrelas\.dica|\{total\}/);
+  assert.doesNotMatch(tela, /segredos\.|contador-segredos|\{total\}/);
 });
