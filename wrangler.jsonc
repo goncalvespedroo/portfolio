@@ -1,0 +1,17 @@
+// Configuração do Worker no Cloudflare (o deploy é feito pelo Workers Builds).
+{
+  // Precisa ser igual ao nome do Worker no painel, senão o build falha.
+  "name": "portfolio",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    // Só o que está em public/ vira arquivo público.
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Só a página de projeto passa pelo código (prévia de link).
+    "run_worker_first": ["/projetos/*"]
+  },
+  // Exigido por "wrangler preview" (prévia por branch), mesmo vazio.
+  "previews": {}
+}

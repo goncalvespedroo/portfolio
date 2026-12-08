@@ -1,20 +1,21 @@
-// Cloudflare Pages Function para /projetos/<slug>.
-// WhatsApp e LinkedIn não executam JavaScript: esta função troca as meta tags
+// Worker do Cloudflare. Só recebe /projetos/* (ver wrangler.jsonc);
+// o resto do site sai direto de public/, sem passar por aqui.
+//
+// WhatsApp e LinkedIn não executam JavaScript: o Worker troca as meta tags
 // no servidor, para a prévia mostrar o título, o resumo e a capa do projeto.
-import { CONFIG } from '../../js/config.js';
-import { consultaDoProjeto, montarMeta } from '../../js/meta.js';
+import { CONFIG } from '../public/js/config.js';
+import { consultaDoProjeto, montarMeta } from '../public/js/meta.js';
 
 async function naoEncontrada(env, url) {
   const pagina = await env.ASSETS.fetch(new URL('/404', url));
   return new Response(pagina.body, { status: 404, headers: pagina.headers });
 }
 
-export async function onRequestGet({ request, env, params }) {
-  const url = new URL(request.url);
+async function paginaDoProjeto(env, url, slug) {
   const base = env.SUPABASE_URL || CONFIG.SUPABASE_URL;
   const chave = env.SUPABASE_CHAVE_PUBLICA || CONFIG.SUPABASE_CHAVE_PUBLICA;
 
-  const consulta = consultaDoProjeto(base, params.slug);
+  const consulta = consultaDoProjeto(base, slug);
   if (!consulta) return naoEncontrada(env, url);
   const pagina = await env.ASSETS.fetch(new URL('/', url));
   if (!base || !chave) return pagina;
@@ -46,3 +47,14 @@ export async function onRequestGet({ request, env, params }) {
     .on('meta[property="og:locale"]', conteudo(meta.locale))
     .transform(new Response(pagina.body, { status: 200, headers }));
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const rota = url.pathname.match(/^\/projetos\/(.*?)\/?$/);
+    if (!rota || (request.method !== 'GET' && request.method !== 'HEAD')) return env.ASSETS.fetch(request);
+    // _redirects não vale para o que passa pelo Worker, então "/projetos/" é tratado aqui
+    if (!rota[1]) return Response.redirect(new URL('/#projetos', url).href, 302);
+    return paginaDoProjeto(env, url, rota[1]);
+  },
+};
