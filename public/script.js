@@ -34,7 +34,7 @@ export const textos = {
     'rot.decisoes': 'Decisões técnicas', 'rot.repo': 'Ver repositório', 'rot.demo': 'Ver demonstração',
 
     'exp.t': 'Experiência',
-    'exp.siq.q': 'mai/2026 até hoje', 'exp.siq.p': 'Estagiário de Suporte Técnico & Desenvolvimento',
+    'exp.siq.q': 'out/2026 até hoje', 'exp.siq.p': 'Estagiário de Suporte Técnico & Desenvolvimento',
     'exp.pro.p': 'Estágio em desenvolvimento: automações com n8n e integrações entre sistemas',
     'exp.bew.p': 'QA freelance',
     'exp.knex.p': 'PMO, gestão de projetos',
@@ -122,7 +122,7 @@ export const textos = {
     'rot.decisoes': 'Technical decisions', 'rot.repo': 'View repository', 'rot.demo': 'View demo',
 
     'exp.t': 'Experience',
-    'exp.siq.q': 'May 2026 to present', 'exp.siq.p': 'Technical Support & Development Intern',
+    'exp.siq.q': 'October 2026 to present', 'exp.siq.p': 'Technical Support & Development Intern',
     'exp.pro.p': 'Development intern: n8n automations and system integrations',
     'exp.bew.p': 'Freelance QA',
     'exp.knex.p': 'PMO, project management',
