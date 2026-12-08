@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel · Pedro Gonçalves</title>
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body class="admin creme">
+  <header class="topo preto">
+    <span class="marca" data-i18n="adm.titulo">Painel</span>
+    <a class="admin__site" href="/" data-i18n="adm.verSite">Ver o site</a>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <button type="button" class="botao" id="sair" data-i18n="adm.sair" hidden>Sair</button>
+  </header>
+
+  <main class="admin__miolo">
+    <form id="login" class="cartao admin__login" method="post" hidden>
+      <h1 data-i18n="adm.entrar">Entrar</h1>
+      <label><span data-i18n="adm.email">E-mail</span><input type="email" name="email" autocomplete="username" required></label>
+      <label><span data-i18n="adm.senha">Senha</span><input type="password" name="senha" autocomplete="current-password" required></label>
+      <p class="admin__erro" id="login-erro" role="alert"></p>
+      <button type="submit" class="botao botao--preto" data-i18n="adm.entrar">Entrar</button>
+    </form>
+
+    <section id="painel" hidden>
+      <div id="tela-lista">
+        <div class="admin__cabeca">
+          <h1 data-i18n="adm.projetos">Projetos</h1>
+          <button type="button" class="botao botao--preto" id="novo" data-i18n="adm.novo">Novo projeto</button>
+        </div>
+        <ul class="admin__lista" id="lista"></ul>
+      </div>
+      <div id="tela-editor" hidden></div>
+    </section>
+  </main>
+
+  <p class="aviso" id="aviso" role="status" hidden></p>
+
+  <dialog id="confirmar" class="cartao" aria-labelledby="confirmar-titulo">
+    <h2 id="confirmar-titulo"></h2>
+    <p id="confirmar-texto"></p>
+    <div class="admin__acoes">
+      <button type="button" class="botao" value="nao" data-i18n="adm.cancelar" autofocus>Cancelar</button>
+      <button type="button" class="botao botao--preto" value="sim" data-i18n="adm.confirmar">Confirmar</button>
+    </div>
+  </dialog>
+
+  <dialog id="previa" class="creme admin__previa">
+    <div class="admin__acoes">
+      <div class="idioma admin__previa-idioma" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt">PT</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="botao" id="fechar-previa" data-i18n="adm.fechar">Fechar</button>
+    </div>
+    <div id="previa-corpo"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedro Gonçalves · Backend & AI</title>
+  <meta name="description" content="Portfólio de João Pedro Gonçalves: backend, integração com LLMs e automação com IA.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pedro Gonçalves · Backend & AI">
+  <meta property="og:description" content="Portfólio de João Pedro Gonçalves: backend, integração com LLMs e automação com IA.">
+  <meta property="og:image" content="/assets/previa-padrao.png">
+  <meta property="og:image:alt" content="Pedro Gonçalves · Backend & AI">
+  <meta property="og:url" content="/">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
+  <script type="module" src="/js/inicio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+
+  <header class="topo preto">
+    <a class="marca" href="/#inicio" aria-label="Pedro Gonçalves">Pedro</a>
+    <button type="button" class="dado" id="dado" data-i18n-aria="d20.rotulo" aria-label="Rolar o dado de 20 lados">
+      <svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#d20"/></svg>
+      <span class="dado__numero" id="dado-numero" aria-hidden="true">20</span>
+    </button>
+    <button type="button" class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="menu" data-i18n="menu.abrir">Menu</button>
+    <nav id="menu" class="menu" data-i18n-aria="nav.secoes" aria-label="Seções">
+      <a href="/#sobre" data-i18n="nav.sobre">Sobre</a>
+      <a href="/#projetos" data-i18n="nav.projetos">Projetos</a>
+      <a href="/#experiencia" data-i18n="nav.experiencia">Experiência</a>
+      <a href="/#ferramentas" data-i18n="nav.ferramentas">Ferramentas</a>
+      <a href="/#contato" data-i18n="nav.contato">Contato</a>
+    </nav>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+  <p class="aviso" id="aviso" role="status" hidden></p>
+
+  <main id="conteudo" tabindex="-1">
+    <div id="vista-inicio">
+      <!-- TOPO -->
+      <section class="hero preto" id="inicio">
+        <div class="hero__fundo" id="hero-fundo" aria-hidden="true"></div>
+        <div class="hero__grade">
+          <div class="hero__foto">
+            <p class="hero__palavra" aria-hidden="true" data-i18n="hero.palavra">BUILDER</p>
+            <figure class="retrato recorte">
+              <img src="/assets/pedro-recorte.png" width="1080" height="915" fetchpriority="high" alt="Foto de Pedro Gonçalves" data-i18n-alt="foto.alt">
+            </figure>
+          </div>
+          <div class="hero__texto">
+            <h1>Pedro<br>Gonçalves</h1>
+            <p class="hero__titulo" data-i18n="hero.titulo">Criando de tudo um pouco: IA, Games, Web, Mobile</p>
+            <p class="hero__lead" data-i18n="hero.lead">Construo APIs, integrações com modelos de linguagem e automações que tiram trabalho repetitivo das pessoas. Estudo Ciência da Computação na UEPB, em Patos (PB).</p>
+            <div class="acoes">
+              <a class="botao botao--amarelo" href="/#projetos" data-i18n="hero.cta1">Ver projetos</a>
+              <a class="botao" href="/#contato" data-i18n="hero.cta2">Falar comigo</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOBRE -->
+      <section class="secao creme" id="sobre" aria-labelledby="t-sobre">
+        <div class="miolo">
+          <h2 id="t-sobre" class="titulo">
+            <svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#capelo"/></svg>
+            <span data-i18n="sobre.t">Sobre</span>
+          </h2>
+          <div class="sobre__grade">
+            <div class="sobre__texto">
+              <p data-i18n="sobre.p1">Sou estagiário de suporte técnico e desenvolvimento na Siqueira Tecnologia. Atender usuário de perto me ensinou a olhar para o que quebra, por que quebra e como evitar que quebre de novo, e é isso que levo para o código.</p>
+              <p data-i18n="sobre.p2">Meu foco é backend e integração com LLMs: contratos claros, falhas tratadas com cuidado e testes que não dependem de rede. No TCC, construo o Sokra, um tutor de programação que ensina por perguntas em vez de entregar respostas.</p>
+              <p data-i18n="sobre.p3">Fora do código, lidero a equipe de comunicação de um projeto de extensão da UEPB.</p>
+            </div>
+            <dl class="fatos">
+              <div class="nota"><dt data-i18n="fatos.curso">Formação</dt><dd data-i18n="fatos.cursoV">Ciência da Computação na UEPB, com conclusão prevista para jun/2028</dd></div>
+              <div class="nota"><dt data-i18n="fatos.base">Onde estou</dt><dd>Patos, Paraíba</dd></div>
+              <div class="nota"><dt data-i18n="fatos.idiomas">Idiomas</dt><dd data-i18n="fatos.idiomasV">Português (nativo), inglês (avançado), italiano (fluente)</dd></div>
+            </dl>
+          </div>
+          <div class="estrelas" id="estrelas"></div>
+        </div>
+      </section>
+
+      <!-- PROJETOS -->
+      <section class="secao petroleo" id="projetos" aria-labelledby="t-projetos">
+        <div class="miolo">
+          <h2 id="t-projetos" class="titulo" tabindex="-1" data-i18n="proj.t">Projetos</h2>
+          <div id="lista-projetos" class="projetos" aria-live="polite" aria-busy="true">
+            <noscript><p class="cartao">Os projetos precisam de JavaScript. <a href="https://github.com/goncalvespedroo">Ver meu GitHub</a></p></noscript>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIÊNCIA -->
+      <section class="secao preto" id="experiencia" aria-labelledby="t-exp">
+        <div class="miolo exp__grade">
+          <div>
+            <h2 id="t-exp" class="titulo">
+              <svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#mapa"/></svg>
+              <span data-i18n="exp.t">Experiência</span>
+            </h2>
+            <ol class="trilha">
+              <li>
+                <p class="quando" data-i18n="exp.siq.q">mai/2026 até hoje</p>
+                <h3>Siqueira Tecnologia</h3>
+                <p data-i18n="exp.siq.p">Estagiário de Suporte Técnico &amp; Desenvolvimento</p>
+              </li>
+              <li>
+                <h3>ProEduka</h3>
+                <p data-i18n="exp.pro.p">Estágio em desenvolvimento: automações com n8n e integrações entre sistemas</p>
+              </li>
+              <li>
+                <h3>BeWear</h3>
+                <p data-i18n="exp.bew.p">QA freelance</p>
+              </li>
+              <li>
+                <h3>Knex Consultoria Jr</h3>
+                <p data-i18n="exp.knex.p">PMO, gestão de projetos</p>
+              </li>
+              <li>
+                <h3 data-i18n="exp.ext.t">Projeto de extensão na UEPB</h3>
+                <p data-i18n="exp.ext.p">Líder da equipe de comunicação</p>
+              </li>
+            </ol>
+          </div>
+          <div class="espada" id="espada"></div>
+        </div>
+      </section>
+
+      <!-- FERRAMENTAS -->
+      <section class="secao terracota" id="ferramentas" aria-labelledby="t-skills">
+        <div class="miolo">
+          <h2 id="t-skills" class="titulo">
+            <svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#janela"/></svg>
+            <span data-i18n="sk.t">Ferramentas</span>
+          </h2>
+          <div class="grupos">
+            <div class="cartao grupo">
+              <h3>Backend</h3>
+              <ul class="tags"><li>Python</li><li>FastAPI</li><li>Pydantic</li><li>Java</li><li>Spring Boot</li><li>Node.js</li><li>SQL</li></ul>
+            </div>
+            <div class="cartao grupo">
+              <h3 data-i18n="sk.ia">IA e automação</h3>
+              <ul class="tags"><li data-i18n="sk.llm">Integração com LLMs</li><li>OpenRouter</li><li>n8n</li></ul>
+            </div>
+            <div class="cartao grupo">
+              <h3>Frontend</h3>
+              <ul class="tags"><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li></ul>
+            </div>
+            <div class="cartao grupo">
+              <h3 data-i18n="sk.qa">Testes e qualidade</h3>
+              <ul class="tags"><li>Pytest</li><li>Cypress</li><li>Postman</li></ul>
+            </div>
+            <div class="cartao grupo">
+              <h3 data-i18n="sk.infra">Infra e dados</h3>
+              <ul class="tags"><li>Docker</li><li>GitHub Actions</li><li>Supabase</li><li>PostgreSQL</li></ul>
+            </div>
+          </div>
+        </div>
+        <div class="bau" id="bau"></div>
+      </section>
+    </div>
+
+    <!-- DETALHE DE UM PROJETO (/projetos/<slug>) -->
+    <div id="vista-projeto" class="secao creme" hidden></div>
+  </main>
+
+  <!-- CONTATO -->
+  <footer class="secao amarelo" id="contato">
+    <div class="miolo">
+      <h2 class="titulo">
+        <svg class="icone" aria-hidden="true"><use href="/assets/icones.svg#pocao"/></svg>
+        <span data-i18n="ct.t">Vamos conversar</span>
+      </h2>
+      <p class="contato__chamada" data-i18n="ct.p">Estou aberto a estágios e projetos em backend, LLMs e automação.</p>
+      <a class="email" href="mailto:contato.pedrojson@gmail.com">contato.pedrojson@gmail.com</a>
+      <ul class="redes">
+        <li><a class="botao" href="https://www.linkedin.com/in/goncalves-pedroo">LinkedIn</a></li>
+        <li><a class="botao" href="https://github.com/goncalvespedroo">GitHub</a></li>
+        <li><a class="botao" href="/curriculo.pdf" data-i18n="ct.cv">Baixar currículo (PDF)</a></li>
+      </ul>
+      <div class="rodape">
+        <div class="fogueira" id="fogueira"></div>
+      </div>
+      <p class="direitos"><button type="button" class="segredo" id="abrir-terminal" data-i18n-aria="term.abrir" aria-label="Abrir o terminal">©</button> 2026 João Pedro Gonçalves Dias da Silva</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Ícones próprios, traço grosso. Cores vêm do CSS (.icone). -->
+  <symbol id="d20" viewBox="0 0 64 64">
+    <path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z"/>
+    <path fill="none" d="M32 3v13M32 16 15 44h34ZM7 17.5 32 16l25 1.5M7 17.5 15 44 7 46.5M57 17.5 49 44l8 2.5M15 44l17 17 17-17"/>
+  </symbol>
+  <symbol id="capelo" viewBox="0 0 64 64">
+    <path d="M16 30v14c0 5 7 9 16 9s16-4 16-9V30Z"/>
+    <path d="M32 10 61 25 32 40 3 25Z"/>
+    <path fill="none" d="M32 25l19 6v15"/>
+    <path d="M47 45h8l2 11H45Z"/>
+  </symbol>
+  <symbol id="janela" viewBox="0 0 64 64">
+    <rect x="5" y="10" width="54" height="44" rx="6"/>
+    <path fill="none" d="M5 22h54M13 16h1M20 16h1M24 31l-8 7 8 7M40 31l8 7-8 7M35 30l-6 16"/>
+  </symbol>
+  <symbol id="mapa" viewBox="0 0 64 64">
+    <path d="M5 13 22 7l20 7 17-6v43l-17 6-20-7-17 6Z"/>
+    <path fill="none" d="M22 7v43M42 14v43M12 40c6-10 14-2 18-10s10-4 14-6"/>
+  </symbol>
+  <symbol id="pocao" viewBox="0 0 64 64">
+    <path d="M24 6h16v6h-3v11c9 3 15 11 15 19 0 11-9 18-20 18S12 53 12 42c0-8 6-16 15-19V12h-3Z"/>
+    <path fill="none" d="M14 38c8-5 12 5 20 0s12-3 16 0M26 46h1M36 50h1"/>
+  </symbol>
+  <symbol id="espada" viewBox="0 0 64 64">
+    <path d="M57 5 55 19 28 46l-10-10L45 9Z"/>
+    <path d="M13 31l20 20-5 4-19-19ZM16 43l6 6-9 10-8-8Z"/>
+  </symbol>
+  <symbol id="estrela" viewBox="0 0 24 24">
+    <path d="M12 1.5c1.3 6.3 4.2 9.2 10.5 10.5-6.3 1.3-9.2 4.2-10.5 10.5C10.7 16.2 7.8 13.3 1.5 12 7.8 10.7 10.7 7.8 12 1.5Z"/>
+  </symbol>
+  <symbol id="externo" viewBox="0 0 24 24">
+    <path fill="none" d="M9 5H4v15h15v-5M13 4h7v7M20 4 10 14"/>
+  </symbol>
+</svg>

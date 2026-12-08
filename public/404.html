@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>404 · Pedro Gonçalves</title>
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;700;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/masmorra.js"></script>
+</head>
+<body>
+  <header class="topo preto">
+    <a class="marca marca--sozinha" href="/">Pedro</a>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+  <main class="secao preto masmorra">
+    <div class="cartao">
+      <svg class="icone" id="dado-masmorra" aria-hidden="true"><use href="/assets/icones.svg#d20"/></svg>
+      <h1 data-i18n="404.titulo">Você se perdeu na masmorra</h1>
+      <p data-i18n="404.texto">Essa página não existe (ou virou outro corredor).</p>
+      <p><strong data-i18n="404.teste">Teste de sorte, DT 11</strong></p>
+      <button type="button" class="botao botao--preto" id="rolar">Rolar o d20</button>
+      <p class="masmorra__resultado" id="resultado" role="status"></p>
+      <p><a href="/" data-i18n="404.voltar">Voltar para a página inicial</a></p>
+    </div>
+  </main>
+</body>
+</html>

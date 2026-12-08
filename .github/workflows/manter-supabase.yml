@@ -1,0 +1,22 @@
+name: Manter o Supabase acordado
+
+# O plano gratuito pausa o projeto após 1 semana sem uso.
+# Roda 2x por semana para ter folga se uma execução atrasar ou falhar.
+on:
+  schedule:
+    - cron: '17 12 * * 1,4' # segundas e quintas, 09:17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ler:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node scripts/manter-supabase.mjs
