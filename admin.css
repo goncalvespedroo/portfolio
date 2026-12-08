@@ -1,0 +1,52 @@
+/* Mesma identidade do site, mais sóbria: sem fitas nem inclinações. */
+.admin { min-height: 100vh; font-size: 1rem; }
+.admin .marca { margin-right: auto; }
+.admin__site { font-weight: 700; }
+.admin .topo { color: var(--creme); }
+.admin__miolo { max-width: 60rem; margin: 0 auto; padding: 1.5rem var(--lado) 6rem; }
+.admin h1 { font-size: 2.2rem; }
+.admin h2 { font-size: 1.5rem; }
+.admin .cartao { box-shadow: 4px 4px 0 var(--petroleo); }
+.admin label { display: grid; gap: 0.25rem; font-weight: 700; min-width: 0; }
+.admin label.admin__marcar { display: flex; align-items: center; gap: 0.6rem; }
+.admin input:not([type="checkbox"]):not([type="file"]), .admin textarea {
+  width: 100%; min-width: 0; padding: 0.55rem 0.7rem; background: var(--creme); color: var(--preto);
+  border: 2px solid var(--preto); border-radius: 0.35rem; font-weight: 500;
+}
+.admin input[type="file"] { max-width: 100%; }
+.admin input[type="checkbox"] { width: 1.3rem; height: 1.3rem; accent-color: var(--preto); flex: none; }
+.admin textarea { min-height: 7rem; resize: vertical; }
+.admin [aria-invalid="true"] { border-width: 4px !important; border-style: dashed !important; }
+.admin__dica { margin: 0; font-size: 0.9rem; font-weight: 500; }
+.admin__login { max-width: 24rem; margin: 2rem auto; display: grid; gap: 1rem; }
+.admin__erro { margin: 0; font-weight: 800; }
+.admin__erro:not(:empty)::before { content: "✕ "; }
+.admin__cabeca { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+.admin__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.admin__item { display: grid; gap: 0.6rem; }
+.admin__item-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+.admin__item strong { font-size: 1.3rem; }
+.admin__alca { cursor: grab; font-size: 1.4rem; line-height: 1; padding: 0.2rem 0.4rem; user-select: none; }
+.admin__item.arrastando { opacity: 0.45; }
+.admin__acoes { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+.admin__form { display: grid; gap: 1.5rem; }
+.admin__form fieldset { display: grid; gap: 1rem; margin: 0; min-width: 0; }
+.admin__par { display: grid; gap: 1rem; }
+.admin__barra { position: sticky; bottom: 0; z-index: 5; padding: 0.75rem 0; background: var(--creme); border-top: var(--borda) solid var(--preto); }
+.admin__erros { margin: 0; padding: 0; list-style: none; font-weight: 800; }
+.admin__erros li::before { content: "✕ "; }
+.admin__midias { margin-top: 2.5rem; display: grid; gap: 1.25rem; }
+.admin__miniatura { width: min(100%, 14rem); aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid var(--preto); }
+.admin progress { width: 100%; height: 1rem; accent-color: var(--preto); }
+.admin dialog.cartao { max-width: 28rem; }
+.admin__previa { width: min(70rem, calc(100% - 1rem)); max-height: 92vh; border-color: var(--preto); }
+.admin__previa-idioma button { border-color: var(--preto); }
+.admin__previa-idioma button[aria-pressed="true"] { background: var(--preto); color: var(--creme); }
+.admin__previa .projetos { padding: 2.5rem 1.25rem; }
+/* no topo, para não tampar a barra de salvar */
+.admin .aviso { top: 4.5rem; bottom: auto; box-shadow: 4px 4px 0 var(--preto); }
+.admin .aviso.erro { border-style: dashed; border-width: 4px; }
+
+@media (min-width: 720px) {
+  .admin__par { grid-template-columns: 1fr 1fr; }
+}
