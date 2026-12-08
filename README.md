@@ -96,7 +96,8 @@ Esse e-mail **não** vai para o código: você o digita na tela de login.
 
 ### 6. Conferir antes do merge
 
-1. Segurança no seu Supabase (precisa de Node 22 ou mais novo):
+1. Segurança no seu Supabase (precisa de Node 22 ou mais novo). Se editou o `js/config.js`
+   pelo GitHub, rode `git pull` antes:
 
    ```bash
    node scripts/testar-seguranca.mjs
