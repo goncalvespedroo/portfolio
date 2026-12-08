@@ -148,7 +148,8 @@ h1 { font-size: clamp(3.2rem, 1.4rem + 9vw, 6rem); line-height: 0.92; }
 /* ---------- Seções ---------- */
 .secao { padding: clamp(3.5rem, 8vw, 6rem) var(--lado); }
 .miolo { max-width: calc(var(--miolo) - 2 * var(--lado)); margin: 0 auto; }
-.amarelo .icone { fill: var(--creme); }
+/* 64px = o dobro do desenho original (32px): cada quadradinho continua nítido */
+.balao { width: 64px; height: auto; flex: none; image-rendering: pixelated; }
 .titulo { display: flex; align-items: center; gap: 0.75rem; font-size: clamp(2.3rem, 1.5rem + 3.5vw, 3.6rem); margin-bottom: 2rem; }
 
 .sobre__grade { display: grid; gap: 2.75rem; }
@@ -252,6 +253,7 @@ h1 { font-size: clamp(3.2rem, 1.4rem + 9vw, 6rem); line-height: 0.92; }
 @keyframes puxa { 50% { transform: translateY(-8px); } }
 
 .estrelas { margin-top: 3.5rem; display: grid; gap: 0.6rem; justify-items: start; }
+.estrelas__dica { margin: 0; font: 700 1.35rem/1.15 var(--mao); max-width: 24rem; }
 .byte { display: flex; border: 0; margin: 0; padding: 0; }
 .bit { display: grid; justify-items: center; width: clamp(1.9rem, 10.5vw, 2.5rem); min-height: 2.9rem; padding: 0; background: none; border: 2px solid transparent; font: 800 0.85rem/1 var(--texto-fonte); }
 .bit svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: var(--preto); stroke-width: 2; }
