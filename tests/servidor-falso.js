@@ -168,7 +168,7 @@ createServer(async (req, res) => {
     }
 
     if (caminho === '/js/config.js') {
-      return responder(200, `export const CONFIG = ${JSON.stringify({ SUPABASE_URL: ORIGEM, SUPABASE_CHAVE_PUBLICA: CHAVE, FOTO_RECORTE: '', FOTO_FUNDO: '' })};`, TIPOS['.js']);
+      return responder(200, `export const CONFIG = ${JSON.stringify({ SUPABASE_URL: ORIGEM, SUPABASE_CHAVE_PUBLICA: CHAVE, FOTO_FUNDO: '' })};`, TIPOS['.js']);
     }
     if (caminho === '/' || /^\/projetos\/[^/]+\/?$/.test(caminho)) return pagina('index.html');
     if (caminho === '/admin') return pagina('admin.html');

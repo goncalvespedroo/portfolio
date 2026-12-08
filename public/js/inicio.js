@@ -73,15 +73,8 @@ function iniciarMenu() {
   });
 }
 
-function aplicarFotos() {
-  if (CONFIG.FOTO_RECORTE) {
-    const retrato = document.getElementById('retrato');
-    const foto = retrato.querySelector('img');
-    foto.removeAttribute('width');
-    foto.removeAttribute('height');
-    foto.src = CONFIG.FOTO_RECORTE;
-    retrato.classList.add('recorte');
-  }
+// A foto recortada vem direto no index.html: assim nunca aparece outra antes do script.
+function aplicarFundo() {
   if (CONFIG.FOTO_FUNDO) {
     document.getElementById('hero-fundo').style.backgroundImage = `url("${encodeURI(CONFIG.FOTO_FUNDO)}")`;
   }
@@ -90,7 +83,7 @@ function aplicarFotos() {
 document.addEventListener('idioma', () => desenhar(rotas.slug()));
 iniciarIdioma();
 iniciarMenu();
-aplicarFotos();
+aplicarFundo();
 iniciarEasterEggs({ projetos: () => estado.projetos });
 // Link com âncora (/#contato): rola já e de novo quando os cartões chegam,
 // porque eles empurram o resto da página. Se a pessoa já mexeu, não puxa de volta.

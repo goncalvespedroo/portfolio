@@ -1,0 +1,14 @@
+// A foto do topo tem de vir no HTML: se dependesse de script, outra apareceria antes.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+const publico = new URL('../public/', import.meta.url);
+const html = readFileSync(new URL('index.html', publico), 'utf8');
+
+test('o topo já vem com a foto recortada', () => {
+  const [, src] = html.match(/<figure class="retrato recorte">\s*<img src="([^"]+)"/) ?? [];
+  assert.equal(src, '/assets/pedro-recorte.png');
+  assert.ok(existsSync(new URL(`.${src}`, publico)), `falta o arquivo ${src}`);
+  assert.doesNotMatch(html, /pedro\.jpg/);
+});

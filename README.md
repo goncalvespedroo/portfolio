@@ -115,7 +115,7 @@ o repositório inteiro. O nome `portfolio` do `wrangler.jsonc` precisa ser igual
 
 | Arquivo | Onde | Depois |
 |---|---|---|
-| Você recortado, fundo transparente, 1200 px de altura ou mais | `public/assets/pedro-recorte.png` | `FOTO_RECORTE: '/assets/pedro-recorte.png'` em `public/js/config.js` |
+| Você recortado, fundo transparente, 1200 px de altura ou mais | `public/assets/pedro-recorte.png` | nada: o `index.html` já aponta para ele |
 | Foto grande para o fundo do topo, 1600 px de largura ou mais, de preferência abaixo de 300 KB | `public/assets/fundo-topo.jpg` | `FOTO_FUNDO: '/assets/fundo-topo.jpg'` |
 | Currículo | `public/curriculo.pdf` | nada: o link já aponta para ele |
 | Fotos e vídeos dos projetos | pelo `/admin` | escolha a capa e escreva o texto alternativo |

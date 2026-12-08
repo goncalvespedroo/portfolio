@@ -5,7 +5,6 @@ export const CONFIG = {
   SUPABASE_URL: 'https://ipjzsmjibghslgrhycdo.supabase.co', // ex.: 'https://abcdefgh.supabase.co'
   SUPABASE_CHAVE_PUBLICA: 'sb_publishable_OWVqSiolfhHsnVtlKllqUA_Mwk8FJTg', // ex.: 'sb_publishable_...'
 
-  // Fotos do topo. Deixe vazio até ter o arquivo.
-  FOTO_RECORTE: '/assets/pedro-recorte.png', // fundo transparente
+  // Foto de fundo do topo. Deixe vazio até ter o arquivo.
   FOTO_FUNDO: '', // ex.: '/assets/fundo-topo.jpg' (aparece desfocada e escurecida)
 };
