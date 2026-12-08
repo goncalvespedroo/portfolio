@@ -116,7 +116,7 @@ code {
 @keyframes pula { 0% { scale: 0.6; } 60% { scale: 1.12; } 100% { scale: 1; } }
 
 /* ---------- Topo (hero) ---------- */
-.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero { position: relative; overflow: clip; isolation: isolate; }
 .hero__fundo { position: absolute; inset: 0; z-index: -2; background-position: center; background-size: cover; filter: blur(8px) brightness(0.3); scale: 1.05; }
 .hero__grade { max-width: var(--miolo); margin: 0 auto; padding: 2rem var(--lado) 3.5rem; display: grid; gap: 2rem; }
 .hero__foto { --palavra: clamp(4.4rem, 21vw, 10.5rem); position: relative; display: grid; place-items: center; padding-top: 3.2rem; }
@@ -301,6 +301,25 @@ dialog::backdrop { background: rgb(18 18 18 / 0.75); }
   #ferramentas { padding-bottom: clamp(8.5rem, 23vw - 11rem, 16rem); }
   .espada { position: absolute; top: 1.5rem; bottom: 1.5rem; right: max(var(--lado), calc(50% - 45rem)); width: min(40rem, 38%); height: auto; }
 }
+
+/* ---------- Parallax leve ----------
+   Camadas andam em velocidades um pouco diferentes enquanto a página rola.
+   Só existe para quem NÃO pediu menos movimento, e só onde o navegador sabe ligar
+   animação à rolagem (@supports); nos outros a página fica parada, como antes. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* topo: o fundo e a palavra ficam para trás da foto */
+    .hero__fundo, .hero__palavra { animation: fica-atras linear both; animation-timeline: scroll(root); animation-range: 0px 40rem; }
+    /* títulos das seções chegam um pouco depois do conteúdo */
+    :is(#vista-inicio, #contato) .titulo { animation: flutua linear both; animation-timeline: view(); --de: 1rem; --ate: -0.75rem; }
+    /* só lado a lado: empilhados no celular, eles encostariam no texto */
+    @media (min-width: 820px) {
+      .fatos, .espada { animation: flutua linear both; animation-timeline: view(); --de: 1.5rem; --ate: -1.5rem; }
+    }
+  }
+}
+@keyframes fica-atras { to { translate: 0 6rem; } }
+@keyframes flutua { from { translate: 0 var(--de); } to { translate: 0 var(--ate); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
