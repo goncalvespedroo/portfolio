@@ -18,51 +18,6 @@ export function desenho(linhas) {
   return svg;
 }
 
-export const BAU = {
-  fechado: [
-    '................',
-    '...kkkkkkkkkk...',
-    '..kttttttttttk..',
-    '.kttttttttttttk.',
-    '.kyyyyyyyyyyyyk.',
-    '.kttttkkkkttttk.',
-    '.kyyyykyykyyyyk.',
-    '.kttttkykkttttk.',
-    '.kttttkkkkttttk.',
-    '.kttttttttttttk.',
-    '.kyyyyyyyyyyyyk.',
-    '.kkkkkkkkkkkkkk.',
-  ],
-  item: [
-    '..kkkkkkkkkkkk..',
-    '.kttttttttttttk.',
-    '.kyyyyyyyyyyyyk.',
-    '.kkkkkkkkkkkkkk.',
-    '.kyycyyycyyycyk.',
-    '.kcyyyycyyycyyk.',
-    '.kkkkkkkkkkkkkk.',
-    '.kttttkyykttttk.',
-    '.kttttkkkkttttk.',
-    '.kttttttttttttk.',
-    '.kyyyyyyyyyyyyk.',
-    '.kkkkkkkkkkkkkk.',
-  ],
-  mimico: [
-    '..kkkkkkkkkkkk..',
-    '.kttttttttttttk.',
-    '.ktykttttttyktk.',
-    '.kyyyyyyyyyyyyk.',
-    '.kckckckckckcck.',
-    '.kkckkkckkkckkk.',
-    '.kkkkkttttkkkkk.',
-    '.kkckkttttkckkk.',
-    '.kckckckckckcck.',
-    '.kttttttttttttk.',
-    '.kyyyyyyyyyyyyk.',
-    '.kkkkkkkkkkkkkk.',
-  ],
-};
-
 export const ESPADA = {
   presa: [
     '............',

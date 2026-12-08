@@ -34,17 +34,5 @@ export function detectorDeSequencia() {
 // 0x2A de vida, 0b110 de dano por golpe: 42 / 6.
 export const respostaDoDesafio = (texto) => String(texto ?? '').trim() === String(0x2a / 0b110);
 
-export const SEGREDOS = ['d20', 'estrelas', 'bau', 'terminal', 'console', 'masmorra', 'espada', 'fogueira'];
-
-// Só conta segredos que existem; ignora lixo que esteja salvo no navegador.
-export function lerSegredos(texto) {
-  try {
-    const lista = JSON.parse(texto ?? '[]');
-    return SEGREDOS.filter((s) => Array.isArray(lista) && lista.includes(s));
-  } catch {
-    return [];
-  }
-}
-
 // Espada na pedra: precisa de 3 a 6 puxões.
 export const forcaNecessaria = (sorte = Math.random) => 3 + Math.floor(sorte() * 4);

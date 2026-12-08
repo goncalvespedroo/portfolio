@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import * as j from '../public/js/jogo.js';
 
 test('d20 vai de 1 a 20 e marca crítico e falha', () => {
@@ -36,10 +37,16 @@ test('terminal abre com sudo ou Konami', () => {
   assert.equal(r.filter(Boolean).length, 1);
 });
 
-test('desafio do console e segredos salvos', () => {
+test('desafio do console', () => {
   assert.ok(j.respostaDoDesafio(' 7 '));
   assert.ok(!j.respostaDoDesafio('42'));
-  assert.deepEqual(j.lerSegredos('["bau","d20","inventado","bau"]'), ['d20', 'bau']);
-  assert.deepEqual(j.lerSegredos('{quebrado'), []);
-  assert.deepEqual(j.lerSegredos('"d20"'), []);
+});
+
+test('baú: os três desenhos existem e nada na página anuncia os segredos', () => {
+  const ler = (arquivo) => readFileSync(new URL(`../public/${arquivo}`, import.meta.url));
+  for (const nome of ['fechado', 'mimico', 'tesouro']) {
+    assert.equal(ler(`assets/bau-${nome}.png`).subarray(1, 4).toString(), 'PNG');
+  }
+  const tela = ['index.html', 'script.js', 'js/easter-eggs.js'].map((a) => ler(a).toString()).join();
+  assert.doesNotMatch(tela, /segredos\.|contador-segredos|estrelas\.dica|\{total\}/);
 });

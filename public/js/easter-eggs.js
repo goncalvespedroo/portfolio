@@ -1,8 +1,8 @@
 // Os segredos da página. Nada aqui é obrigatório para ver o portfólio.
+// Nada na tela anuncia que eles existem: só aparece texto depois que a pessoa mexe.
 import { t, idiomaAtual } from '../script.js';
 import { el, icone, semMovimento } from './dom.js';
-import { achar, placar } from './segredos.js';
-import { desenho, BAU, ESPADA, FOGUEIRA } from './pixel.js';
+import { desenho, ESPADA, FOGUEIRA } from './pixel.js';
 import * as jogo from './jogo.js';
 
 const ITENS = {
@@ -26,8 +26,6 @@ export function avisar(texto, classe = '') {
   clearTimeout(sumico);
   sumico = setTimeout(() => { aviso.hidden = true; }, 4500);
 }
-const juntar = (...frases) => frases.filter(Boolean).join(' ');
-
 function faiscas() {
   if (semMovimento()) return;
   const caixa = el('div', { class: 'faiscas', 'aria-hidden': 'true' });
@@ -61,7 +59,7 @@ export function rolarDadoDoTopo() {
       botao.classList.remove('rolando');
       visor.textContent = n;
       const tipo = jogo.resultadoD20(n);
-      avisar(juntar(t(`d20.${tipo}`, { n }), achar('d20')), tipo);
+      avisar(t(`d20.${tipo}`, { n }), tipo);
       if (tipo === 'critico') faiscas();
       rolando = null;
       resolver(n);
@@ -75,8 +73,8 @@ function montarEstrelas() {
   const raiz = document.getElementById('estrelas');
   const bytes = [Array(8).fill(false), Array(8).fill(false)];
   let vencido = false;
+  let mexeu = false;
 
-  const dica = el('p', { class: 'estrelas__dica' });
   const leitura = el('p', { class: 'estrelas__leitura', role: 'status' });
   const grupos = bytes.map((bits, letra) => {
     const botoes = bits.map((_, i) => {
@@ -86,6 +84,7 @@ function montarEstrelas() {
         bits[i] = !bits[i];
         botao.setAttribute('aria-pressed', String(bits[i]));
         digito.textContent = bits[i] ? '1' : '0';
+        mexeu = true;
         conferir();
       });
       return botao;
@@ -93,23 +92,21 @@ function montarEstrelas() {
     return { letra, botoes, no: el('div', { class: 'byte', role: 'group' }, botoes) };
   });
 
-  function escrever(extra = '') {
-    const venceu = jogo.palavraDe(bytes) === jogo.PALAVRA_SECRETA;
-    leitura.textContent = venceu
-      ? juntar(t('estrelas.venceu'), extra)
-      : t('estrelas.leitura', { p: jogo.palavraDe(bytes) });
+  function escrever() {
+    if (!mexeu) return;
+    const palavra = jogo.palavraDe(bytes);
+    leitura.textContent = palavra === jogo.PALAVRA_SECRETA ? t('estrelas.venceu') : t('estrelas.leitura', { p: palavra });
   }
   function conferir() {
     const venceu = jogo.palavraDe(bytes) === jogo.PALAVRA_SECRETA;
     raiz.classList.toggle('venceu', venceu);
-    escrever(venceu ? achar('estrelas') : '');
+    escrever();
     if (venceu && !vencido) faiscas();
     vencido = venceu;
   }
 
-  raiz.append(dica, ...grupos.map((g) => g.no), leitura);
+  raiz.append(...grupos.map((g) => g.no), leitura);
   aoTrocarIdioma(() => {
-    dica.textContent = t('estrelas.dica');
     for (const g of grupos) {
       g.no.setAttribute('aria-label', t('estrelas.grupo', { n: g.letra + 1 }));
       g.botoes.forEach((b, i) => b.setAttribute('aria-label', t('estrelas.bit', { v: 128 >> i })));
@@ -118,39 +115,33 @@ function montarEstrelas() {
   });
 }
 
-// ---------- Brinquedos com pixel art ----------
-function brinquedo(id, titulo) {
-  const raiz = document.getElementById(id);
-  const h3 = el('h3');
-  const botao = el('button', { type: 'button', class: 'gatilho' });
-  const frase = el('p', { role: 'status' });
-  raiz.append(h3, botao, frase);
-  return { raiz, h3, botao, frase, titulo };
-}
-
 // ---------- 3. Baú ou mímico ----------
+const QUADROS = { fechado: 'bau-fechado', item: 'bau-tesouro', mimico: 'bau-mimico' };
+const quadro = (estado) => `/assets/${QUADROS[estado]}.png`;
+
 function montarBau() {
-  const { h3, botao, frase } = brinquedo('bau');
+  const raiz = document.getElementById('bau');
+  const frase = el('p', { role: 'status' });
+  const imagem = el('img', { src: quadro('fechado'), alt: '', width: '842', height: '778', loading: 'lazy' });
+  const botao = el('button', { type: 'button', class: 'gatilho' }, imagem);
+  raiz.append(frase, botao);
   let estado = 'fechado';
   let item = 0;
-  let extra = '';
   const escrever = () => {
-    h3.textContent = t('bau.titulo');
     botao.setAttribute('aria-label', t('bau.rotulo'));
-    frase.textContent = juntar(
-      estado === 'item' ? t('bau.item', { item: ITENS[idiomaAtual()][item] }) : t(`bau.${estado}`),
-      extra,
-    );
+    frase.textContent = estado === 'fechado' ? ''
+      : t(`bau.${estado}`, { item: ITENS[idiomaAtual()][item] });
   };
-  const desenhar = () => botao.replaceChildren(desenho(BAU[estado]));
+  // baixa os outros desenhos antes do clique, para a troca não piscar
+  const adiantar = () => { for (const e of ['item', 'mimico']) new Image().src = quadro(e); };
+  botao.addEventListener('pointerenter', adiantar, { once: true });
+  botao.addEventListener('focus', adiantar, { once: true });
   botao.addEventListener('click', () => {
     if (estado !== 'fechado') {
       estado = 'fechado';
-      extra = '';
     } else {
       estado = jogo.abrirBau();
       item = Math.floor(Math.random() * ITENS.pt.length);
-      extra = achar('bau');
       if (estado === 'mimico' && !semMovimento()) {
         const pagina = document.getElementById('conteudo');
         botao.classList.add('mordida');
@@ -158,35 +149,33 @@ function montarBau() {
         setTimeout(() => { botao.classList.remove('mordida'); pagina.classList.remove('tremendo'); }, 900);
       }
     }
-    desenhar();
+    imagem.src = quadro(estado);
     escrever();
   });
-  desenhar();
   aoTrocarIdioma(escrever);
 }
 
 // ---------- 7. Espada na pedra ----------
 function montarEspada() {
-  const { h3, botao, frase } = brinquedo('espada');
+  const raiz = document.getElementById('espada');
+  const botao = el('button', { type: 'button', class: 'gatilho' });
+  const frase = el('p', { role: 'status' });
+  raiz.append(botao, frase);
   let precisa = jogo.forcaNecessaria();
   let puxoes = 0;
-  let extra = '';
   const solta = () => puxoes >= precisa;
   const desenhar = () => botao.replaceChildren(desenho(solta() ? ESPADA.solta : ESPADA.presa));
   const escrever = () => {
-    h3.textContent = t('espada.titulo');
     botao.setAttribute('aria-label', t('espada.rotulo'));
-    const chave = solta() ? 'espada.solta' : puxoes ? 'espada.presa' : 'espada.parada';
-    frase.textContent = juntar(t(chave, { n: puxoes }), extra);
+    frase.textContent = puxoes ? t(solta() ? 'espada.solta' : 'espada.presa', { n: puxoes }) : '';
   };
   botao.addEventListener('click', () => {
     if (solta()) {
       puxoes = 0;
       precisa = jogo.forcaNecessaria();
-      extra = '';
     } else {
       puxoes += 1;
-      if (solta()) { extra = achar('espada'); faiscas(); }
+      if (solta()) faiscas();
     }
     desenhar();
     botao.classList.add('puxando');
@@ -205,8 +194,7 @@ function montarFogueira() {
   botao.addEventListener('click', () => {
     botao.replaceChildren(desenho(FOGUEIRA.acesa));
     raiz.classList.add('acesa');
-    const novo = achar('fogueira');
-    avisar(juntar(t('fogueira.salvo', placar()), novo));
+    avisar(t('fogueira.salvo'));
     setTimeout(() => raiz.classList.remove('acesa'), 3100);
   });
   aoTrocarIdioma(() => botao.setAttribute('aria-label', t('fogueira.rotulo')));
@@ -249,10 +237,8 @@ function montarTerminal({ projetos }) {
     } else if (comando === 'roll' && ['', 'd20'].includes(alvo)) {
       escrever(t('term.roll', { n: await rolarDadoDoTopo() }));
     } else if (comando === 'whoami' || comando === 'sudo') escrever(t('term.whoami'));
-    else if (comando === 'segredos' || comando === 'secrets') escrever(t('term.segredos', placar()));
     else if (comando === 'resposta' || comando === 'answer') {
-      if (jogo.respostaDoDesafio(alvo)) escrever(juntar(t('term.certo'), achar('console')));
-      else escrever(t('term.errado'));
+      escrever(t(jogo.respostaDoDesafio(alvo) ? 'term.certo' : 'term.errado'));
     } else if (comando === 'clear') saida.replaceChildren();
     else if (comando === 'exit' || comando === 'quit') dialogo.close();
     else escrever(t('term.naoAchado', { c: linha.trim() }));
@@ -260,10 +246,8 @@ function montarTerminal({ projetos }) {
 
   function abrir() {
     if (document.querySelector('dialog[open]')) return;
-    const novo = achar('terminal');
     dialogo.showModal();
     if (!saida.firstChild) escrever(t('term.oi'));
-    if (novo) escrever(novo);
     entrada.focus();
   }
 
@@ -297,11 +281,7 @@ export function iniciarEasterEggs({ projetos }) {
   montarTerminal({ projetos });
   document.getElementById('dado').addEventListener('click', rolarDadoDoTopo);
 
-  const contador = document.getElementById('contador-segredos');
-  const contar = () => { contador.textContent = t('segredos.contador', placar()); };
-  contar();
-  document.addEventListener('segredo', contar);
-  document.addEventListener('idioma', () => { contar(); redesenhos.forEach((fn) => fn()); });
+  document.addEventListener('idioma', () => redesenhos.forEach((fn) => fn()));
 
   console.log(`%c⚔ ${t('console.desafio')}`, 'font-size:14px;font-weight:bold');
 }
