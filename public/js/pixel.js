@@ -18,41 +18,6 @@ export function desenho(linhas) {
   return svg;
 }
 
-export const ESPADA = {
-  presa: [
-    '............',
-    '............',
-    '.....kk.....',
-    '....kyyk....',
-    '..kkkkkkkk..',
-    '..kyyyyyyk..',
-    '..kkkkkkkk..',
-    '....kcck....',
-    '...kkcckk...',
-    '..kggkkggk..',
-    '.kggggggggk.',
-    '.kggkgggggk.',
-    'kggggggkgggk',
-    'kkkkkkkkkkkk',
-  ],
-  solta: [
-    '.....kk.....',
-    '....kyyk....',
-    '..kkkkkkkk..',
-    '..kyyyyyyk..',
-    '..kkkkkkkk..',
-    '....kcck....',
-    '....kcck....',
-    '.....kk.....',
-    '............',
-    '..kkkkkkkk..',
-    '.kggkkkkggk.',
-    '.kggggggggk.',
-    'kggggggkgggk',
-    'kkkkkkkkkkkk',
-  ],
-};
-
 export const FOGUEIRA = {
   apagada: [
     '............',

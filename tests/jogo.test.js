@@ -42,10 +42,10 @@ test('desafio do console', () => {
   assert.ok(!j.respostaDoDesafio('42'));
 });
 
-test('baú: os três desenhos existem e nada na página anuncia os segredos', () => {
+test('desenhos do baú e da espada existem e nada na página anuncia os segredos', () => {
   const ler = (arquivo) => readFileSync(new URL(`../public/${arquivo}`, import.meta.url));
-  for (const nome of ['fechado', 'mimico', 'tesouro']) {
-    assert.equal(ler(`assets/bau-${nome}.png`).subarray(1, 4).toString(), 'PNG');
+  for (const nome of ['bau-fechado', 'bau-mimico', 'bau-tesouro', 'espada-presa', 'espada-solta']) {
+    assert.equal(ler(`assets/${nome}.png`).subarray(1, 4).toString(), 'PNG');
   }
   const tela = ['index.html', 'script.js', 'js/easter-eggs.js'].map((a) => ler(a).toString()).join();
   assert.doesNotMatch(tela, /segredos\.|contador-segredos|estrelas\.dica|\{total\}/);

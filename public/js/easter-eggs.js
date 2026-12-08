@@ -2,7 +2,7 @@
 // Nada na tela anuncia que eles existem: só aparece texto depois que a pessoa mexe.
 import { t, idiomaAtual } from '../script.js';
 import { el, icone, semMovimento } from './dom.js';
-import { desenho, ESPADA, FOGUEIRA } from './pixel.js';
+import { desenho, FOGUEIRA } from './pixel.js';
 import * as jogo from './jogo.js';
 
 const ITENS = {
@@ -158,31 +158,40 @@ function montarBau() {
 // ---------- 7. Espada na pedra ----------
 function montarEspada() {
   const raiz = document.getElementById('espada');
-  const botao = el('button', { type: 'button', class: 'gatilho' });
   const frase = el('p', { role: 'status' });
+  const imagem = el('img', { src: '/assets/espada-presa.png', alt: '', width: '921', height: '1828', loading: 'lazy' });
+  const botao = el('button', { type: 'button', class: 'gatilho' }, imagem);
   raiz.append(botao, frase);
   let precisa = jogo.forcaNecessaria();
   let puxoes = 0;
+  let falando = false;
+  let calar;
   const solta = () => puxoes >= precisa;
-  const desenhar = () => botao.replaceChildren(desenho(solta() ? ESPADA.solta : ESPADA.presa));
   const escrever = () => {
     botao.setAttribute('aria-label', t('espada.rotulo'));
-    frase.textContent = puxoes ? t(solta() ? 'espada.solta' : 'espada.presa', { n: puxoes }) : '';
+    frase.textContent = falando ? t(solta() ? 'espada.solta' : 'espada.presa', { n: puxoes }) : '';
   };
+  const adiantar = () => { new Image().src = '/assets/espada-solta.png'; };
+  botao.addEventListener('pointerenter', adiantar, { once: true });
+  botao.addEventListener('focus', adiantar, { once: true });
   botao.addEventListener('click', () => {
     if (solta()) {
       puxoes = 0;
       precisa = jogo.forcaNecessaria();
+      falando = false;
     } else {
       puxoes += 1;
+      falando = true;
       if (solta()) faiscas();
     }
-    desenhar();
+    imagem.src = `/assets/espada-${solta() ? 'solta' : 'presa'}.png`;
     botao.classList.add('puxando');
     setTimeout(() => botao.classList.remove('puxando'), 350);
+    // depois de uns segundos volta a ser só a imagem
+    clearTimeout(calar);
+    calar = setTimeout(() => { falando = false; escrever(); }, 4000);
     escrever();
   });
-  desenhar();
   aoTrocarIdioma(escrever);
 }
 
