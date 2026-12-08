@@ -12,3 +12,9 @@ test('o topo já vem com a foto recortada', () => {
   assert.ok(existsSync(new URL(`.${src}`, publico)), `falta o arquivo ${src}`);
   assert.doesNotMatch(html, /pedro\.jpg/);
 });
+
+test('o currículo abre em outra aba, sem tirar a pessoa do portfólio', () => {
+  const link = html.match(/<a [^>]*href="\/curriculo\.pdf"[^>]*>/)?.[0] ?? '';
+  assert.match(link, /target="_blank"/);
+  assert.match(link, /rel="noopener"/);
+});
